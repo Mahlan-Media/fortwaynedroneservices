@@ -78,7 +78,7 @@ h1{font-size:11.4vw}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 
 .flight{position:fixed;left:0;top:0;width:86px;pointer-events:none;z-index:50;display:none;will-change:transform}
-.flight svg{display:block;width:100%;filter:drop-shadow(0 4px 5px #0006)}
+.flight svg{display:block;width:100%;transform-origin:center}
 .rotor{animation:spin .13s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.flight.active{display:block}}
@@ -116,9 +116,7 @@ h1{font-size:11.4vw}
 <g id="pair"><use href="#wing"/><use href="#rotors" transform="translate(79 52)"/><use href="#rotors" transform="translate(109 34) scale(.74)"/></g>
 <use href="#pair" transform="translate(400) scale(-1 1)"/>
 <rect x="125" y="41" width="150" height="94" rx="44" fill="url(#pearl)" stroke="#1a2531" stroke-width="7"/>
-<rect x="139" y="59" width="122" height="54" rx="27" fill="#162639"/>
-<path d="M159 73H230L208 82H152Z" fill="#394e64"/>
-<path d="M220 94H244" stroke="#63788b" stroke-width="4" stroke-linecap="round"/>
+<path d="M169 72H231M178 87H222" stroke="#667889" stroke-width="7" stroke-linecap="round"/>
 <rect x="166" y="117" width="68" height="58" rx="18" fill="#4e6177" stroke="#182433" stroke-width="7"/>
 <circle cx="200" cy="146" r="22" fill="#112135" stroke="#a2b7c8" stroke-width="4"/>
 <circle cx="200" cy="146" r="12" fill="#315478"/><circle cx="194" cy="139" r="6" fill="#fff"/>
@@ -172,7 +170,7 @@ let lastScroll=window.scrollY,drift=0,rebound=0;
 window.addEventListener('scroll',()=>{
  const change=window.scrollY-lastScroll;
  lastScroll=window.scrollY;
- if(!desktop.matches||!drone.classList.contains('active'))return;
+ if(edge||!desktop.matches||!drone.classList.contains('active'))return;
  // Scroll displacement has its own spring, independent of cursor tracking.
  const limit=Math.min(196,innerHeight*.34);
  const delta=-change*.88;
@@ -200,22 +198,67 @@ function fly(now){
  if(Math.hypot(tx-x,ty-y,vx,vy,drift,rebound)>.1)raf=requestAnimationFrame(fly);
  else{x=tx;y=ty;vx=vy=rebound=drift=raf=0;renderDrone()}
 }
+let edge='',returnTimer=0,idleTimer=0,flip=null;
+function wake(){
+ if(!raf){last=performance.now();raf=requestAnimationFrame(fly)}
+}
+function resetIdle(){
+ clearTimeout(idleTimer);
+ idleTimer=setTimeout(()=>{
+  if(!desktop.matches||document.hidden||!drone.classList.contains('active'))return;
+  const lift=y<85?52:-52;
+  flip=drone.querySelector('svg').animate([
+   {transform:'translateY(0) rotate(0deg)'},
+   {transform:'translateY('+(-lift*.12)+'px) rotate(-12deg)',offset:.16},
+   {transform:'translateY('+lift+'px) rotate(170deg)',offset:.53},
+   {transform:'translateY(0) rotate(369deg)',offset:.88},
+   {transform:'translateY(0) rotate(360deg)'}
+  ],{duration:1050,easing:'ease-in-out'});
+ },20000);
+}
 function park(){
+ clearTimeout(returnTimer);clearTimeout(idleTimer);flip?.cancel();edge='';
  cancelAnimationFrame(raf);raf=0;vx=vy=rebound=drift=0;
  drone.classList.remove('active');
 }
-window.addEventListener('pointermove',event=>{
+function dock(){
+ if(!edge)return;
+ if(edge==='left')tx=51;
+ if(edge==='right')tx=innerWidth-51;
+ if(edge==='top')ty=32;
+ if(edge==='bottom')ty=innerHeight-32;
+ tx=Math.max(51,Math.min(innerWidth-51,tx));
+ ty=Math.max(32,Math.min(innerHeight-32,ty));
+ wake();
+}
+function leave(event){
+ if(edge||!desktop.matches||!drone.classList.contains('active'))return;
+ // Browser chrome can report (0,0) on exit. Use the last known pointer in that case.
+ if(event.clientX||event.clientY){tx=event.clientX;ty=event.clientY}
+ const distances=[tx,innerWidth-tx,ty,innerHeight-ty];
+ edge=['left','right','top','bottom'][distances.indexOf(Math.min(...distances))];
+ drift=rebound=0;flip?.cancel();
+ if(edge==='left')tx=-68;
+ if(edge==='right')tx=innerWidth+68;
+ if(edge==='top')ty=-46;
+ if(edge==='bottom')ty=innerHeight+46;
+ wake();resetIdle();
+ returnTimer=setTimeout(dock,390);
+}
+function follow(event){
  if(!desktop.matches||event.pointerType!=='mouse')return park();
- tx=event.clientX;
- ty=event.clientY;
+ clearTimeout(returnTimer);edge='';resetIdle();
+ tx=event.clientX;ty=event.clientY;
  if(!drone.classList.contains('active')){
   x=tx;y=ty;renderDrone();drone.classList.add('active');
  }
- if(!raf){last=performance.now();raf=requestAnimationFrame(fly)}
-});
-document.documentElement.addEventListener('pointerleave',park);
-window.addEventListener('blur',park);
-window.addEventListener('resize',park);
+ wake();
+}
+window.addEventListener('pointermove',follow);
+document.documentElement.addEventListener('pointerenter',follow);
+document.documentElement.addEventListener('pointerleave',leave);
+window.addEventListener('blur',leave);
+window.addEventListener('resize',()=>{if(edge){clearTimeout(returnTimer);dock()}});
 desktop.addEventListener('change',park);
 
 const frame=document.querySelector('#player'), button=document.querySelector('#toggle');
