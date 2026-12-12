@@ -105,6 +105,11 @@ h1{font-size:11.4vw}
 .phew{left:50%;top:-36px;border-radius:16px;background:#fff9eb;color:#172635;padding:5px 12px;font:bold 15px/1.3 Arial;box-shadow:0 3px 12px #0003}
 .phew:after{content:'';position:absolute;bottom:-5px;left:44%;border:6px solid transparent;border-top-color:#fff9eb;border-bottom:0}
 .phew.below{top:47px}.phew.below:after{top:-5px;bottom:auto;transform:rotate(180deg)}
+.focusRing{position:absolute;inset:-24px -16px;opacity:0;filter:drop-shadow(0 1px 3px #1119);pointer-events:none}
+.focusRing i{position:absolute;width:17px;height:17px;border:solid currentColor;border-width:3px 0 0 3px}
+.focusRing i:nth-child(2){right:0;transform:rotate(90deg)}
+.focusRing i:nth-child(3){bottom:0;right:0;transform:rotate(180deg)}
+.focusRing i:last-child{bottom:0;transform:rotate(270deg)}
 </style>
 </head>
 <body>
@@ -140,7 +145,7 @@ h1{font-size:11.4vw}
 <rect x="166" y="117" width="68" height="58" rx="18" fill="#4e6177" stroke="#182433" stroke-width="7"/>
 <circle cx="200" cy="146" r="22" fill="#112135" stroke="#a2b7c8" stroke-width="4"/>
 <circle cx="200" cy="146" r="12" fill="#315478"/><circle cx="194" cy="139" r="6" fill="#fff"/>
-</svg><span class="bulb"></span><span class="phew">phew</span></div>
+</svg><span class="focusRing"><i></i><i></i><i></i><i></i></span><span class="bulb"></span><span class="phew">phew</span></div>
 <header>
 <div class="back" aria-hidden="true"></div><div id="player" aria-hidden="true"></div><div class="sunlight" aria-hidden="true"></div><div class="shade"></div>
 <nav><a class="brand" target="_blank" rel="noopener" href="https://www.mahlanmedia.com"><svg viewBox="0 0 52 30" aria-hidden="true"><path d="M0 28 16 2h7L7 28zm13 0L29 2h7L20 28zm13 0L42 2l10 26h-8l-4-11-7 11z"/></svg>Mahlan Media</a>
@@ -330,8 +335,24 @@ function react(name,mark=''){
  flash=signal.animate([{opacity:0,transform:'scale(.45)'},{opacity:1,transform:'scale(1.2)',offset:.32},{opacity:1,offset:.65},{opacity:0,transform:'translateY('+(-12*side)+'px)'}],{duration:duration+180});
 }
 const photo=document.querySelector('.snapshot');
-let printAnimation;
-const captions=['Look at you glow!','You light up the frame!','That one’s a keeper.','You make this look easy.','Yep, cover material.','The camera loves you!','Ten out of ten. No notes.','You just made my day!'];
+let printAnimation,focusAnimation,bulbAnimation;
+let taps=[],golden=false;
+function checkGold(e){
+ if(golden||!desktop.matches||e.button!==0||!e.detail||e.target.closest('a,button,summary,input,textarea,select,[contenteditable]'))return;
+ taps=taps.filter(time=>e.timeStamp-time<=2000);
+ taps.push(e.timeStamp);
+ if(taps.length<5)return;
+ golden=true;
+ const disc=craft.querySelector('#rotors ellipse');
+ disc.setAttribute('fill','#ffcc42');
+ disc.setAttribute('opacity','.8');
+ disc.setAttribute('stroke','#fff2a2');
+ disc.setAttribute('stroke-width','3');
+ craft.querySelector('#rotors .rotor path').setAttribute('fill','#ffad00');
+ react('wiggle','★');
+ return true;
+}
+const captions=['Look at you glow!','You light up the frame!','That one’s a keeper.','You make this look easy.','Yep, cover material.','The camera loves you!','Definitely portfolio worthy.','No editing needed.'];
 const caption=document.querySelector('#caption');
 caption.textContent='';
 document.addEventListener('contextmenu',e=>{
@@ -341,7 +362,15 @@ document.addEventListener('contextmenu',e=>{
  e.preventDefault();
  if(intro){intro=null;renderDrone()}
  clearShake();renderDrone();
- drone.querySelector('.bulb').animate([{opacity:0},{opacity:.94,offset:.16},{opacity:0}],{duration:245});
+ focusAnimation?.cancel();bulbAnimation?.cancel();
+ focusAnimation=drone.querySelector('.focusRing').animate([
+  {opacity:0,transform:'scale(1.55)',color:'#fff'},
+  {opacity:1,transform:'scale(1)',color:'#fff',offset:.5},
+  {opacity:1,transform:'scale(.91)',color:'#80ffaf',offset:.7},
+  {opacity:1,transform:'scale(.91)',color:'#80ffaf',offset:.94},
+  {opacity:0,transform:'scale(.91)',color:'#80ffaf'}
+ ],{duration:420});
+ bulbAnimation=drone.querySelector('.bulb').animate([{opacity:0},{opacity:.94,offset:.16},{opacity:0}],{duration:245,delay:390});
  flip?.cancel();react('shutter','✦');resetIdle();
  printAnimation?.cancel();
  const options=captions.filter(line=>line!==caption.textContent);
@@ -356,10 +385,10 @@ document.addEventListener('contextmenu',e=>{
   {opacity:1,transform:'rotate(-5deg)',filter:'brightness(1)',offset:.18},
   {opacity:1,transform:'rotate(-5deg)',offset:.82},
   {opacity:0,transform:'translateY(26px) rotate(-10deg)'}
- ],{duration:3400,easing:'linear'});
+ ],{duration:3400,delay:465,fill:'backwards',easing:'linear'});
  printAnimation.onfinish=()=>{photo.hidden=true};
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){printAnimation?.cancel();photo.hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){focusAnimation?.cancel();bulbAnimation?.cancel();printAnimation?.cancel();photo.hidden=true}});
 document.addEventListener('pointerover',e=>{
  if(e.pointerType!=='mouse')return;
  const item=e.target.closest('.tile,summary');
@@ -369,6 +398,7 @@ document.addEventListener('pointerover',e=>{
 
 });
 document.addEventListener('click',e=>{
+ if(checkGold(e))return;
  if(e.target.closest('summary'))react('nod','✓');
  else if(!e.target.closest('a,button'))react('nod');
 });
