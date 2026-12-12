@@ -114,7 +114,7 @@ h1{font-size:11.4vw}
 <g stroke-width="3"><circle cx="82" cy="59" r="26"/><path d="M33 130C35 80 129 80 131 130"/></g>
 <path d="M122 26v21m-10-10h20M39 60v12m-6-6h12" stroke="#ffdb88" stroke-width="2"/>
 </svg>
-Look at you glow!
+<span id="caption">Look at you glow!</span>
 <small>Mahlan Media · ★</small></div>
 <div class="flight" aria-hidden="true"><span class="signal"></span>
 <svg viewBox="0 0 400 182" aria-hidden="true">
@@ -199,27 +199,28 @@ window.addEventListener('scroll',()=>{
  if(room>0)drift+=Math.sign(delta)*room*(-Math.expm1(-Math.abs(delta)/room));
  if(!raf){last=performance.now();raf=requestAnimationFrame(fly)}
 },{passive:true});
-let spin=null,bubble,anchor,vector,turns=[],cooldown=0;
+let spin=null,bubble,anchor,vector,shakeStart=null,lastTurn=null,cooldown=0;
 const relief=drone.querySelector('.phew');
 function clearShake(){
- anchor=vector=null;turns=[];spin=null;bubble?.cancel();
+ if(spin)cooldown=performance.now()+5000;
+ anchor=vector=null;shakeStart=lastTurn=null;spin=null;bubble?.cancel();
 }
 function detectShake(e){
- const t=e.timeStamp;
+ const t=performance.now();
  if(intro||spin||t<cooldown)return;
  const p={x:e.clientX,y:e.clientY,t};
- if(!anchor||t-anchor.t>150){anchor=p;turns=[];vector=null;return}
+ if(!anchor||t-anchor.t>260){anchor=p;shakeStart=lastTurn=vector=null;return}
  const dx=p.x-anchor.x,dy=p.y-anchor.y,len=Math.hypot(dx,dy);
- if(len<64)return;
- const fast=len/Math.max(1,t-anchor.t)>1.05;
+ if(len<36)return;
  anchor=p;
- if(!fast){vector=null;turns=[];return}
- turns=turns.filter(at=>t-at<780);
- if(vector&&vector.x*dx+vector.y*dy<-.67*len)turns.push(t);
+ const reversed=vector&&vector.x*dx+vector.y*dy<-.45*len;
  vector={x:dx/len,y:dy/len};
- if(turns.length<5)return;
+ if(!reversed)return;
+ if(lastTurn===null||t-lastTurn>380)shakeStart=t;
+ lastTurn=t;
+ if(t-shakeStart<2100)return;
  clearShake();flip?.cancel();reaction?.cancel();flash?.cancel();
- cooldown=t+5200;
+
  const dir=x<innerWidth/2?1:-1;
  const floor=innerHeight-34;
  const start=Math.min(floor-100,Math.max(70,y));
@@ -244,6 +245,7 @@ function renderDrone(){
    return;
   }
   spin=null;
+  cooldown=performance.now()+5000;
   relief.classList.toggle('below',y<60);
   relief.style.left=Math.max(36-x,Math.min(0,innerWidth-36-x))+43+'px';
   bubble=relief.animate([0,1,1,0].map((opacity,i)=>({opacity,offset:[0,.12,.8,1][i],transform:'translateX(-50%) scale('+[.6,1,1,.92][i]+')'})),{duration:1550});
@@ -261,21 +263,19 @@ function renderDrone(){
    const u=t/.36,v=1-u;
    px=cx+side*(v*v*(w*.52+160)+2*v*u*w*.28);
    py=cy+radius+v*v*(h+100-cy-radius)-Math.sin(Math.PI*u)*radius*.38;
-   scale=1.9+5.6*v*v;
    roll=side*26*v;
   }else if(t<.77){
    const a=(t-.36)/.41*2*Math.PI;
    px=cx-side*radius*Math.sin(a);
    py=cy+radius*Math.cos(a);
-   scale=1.9-.18*Math.sin(a/2);
    roll=side*a*180/Math.PI;
   }else{
    const u=(t-.77)/.23,k=smooth(u);
    px=cx+(x-cx)*k-side*radius*.55*Math.sin(Math.PI*u)*(1-u);
    py=cy+radius+(y-cy-radius)*k-22*Math.sin(Math.PI*u);
-   scale=1.9-.9*k+.08*Math.sin(Math.PI*u);
    roll=side*360+12*Math.sin(Math.PI*u)*Math.sign(x-cx);
   }
+  scale=1+6.5*Math.pow(1-t,2.6);
   drone.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%) rotate('+roll+'deg) scale('+scale+')';
   if(t<1)return;
   intro=null;
@@ -331,6 +331,9 @@ function react(name,mark=''){
 }
 const photo=document.querySelector('.snapshot');
 let printAnimation;
+const captions=['Look at you glow!','You light up the frame!','That one’s a keeper.','You make this look easy.','Yep, cover material.','The camera loves you!','Ten out of ten. No notes.','You just made my day!'];
+const caption=document.querySelector('#caption');
+caption.textContent='';
 document.addEventListener('contextmenu',e=>{
  if(e.button!==2||e.shiftKey||!desktop.matches||e.defaultPrevented||
     e.target.closest('a,button,summary,input,textarea,select,img,video,[contenteditable]')||
@@ -341,6 +344,8 @@ document.addEventListener('contextmenu',e=>{
  drone.querySelector('.bulb').animate([{opacity:0},{opacity:.94,offset:.16},{opacity:0}],{duration:245});
  flip?.cancel();react('shutter','✦');resetIdle();
  printAnimation?.cancel();
+ const options=captions.filter(line=>line!==caption.textContent);
+ caption.textContent=options[Math.floor(Math.random()*options.length)];
  photo.hidden=false;
  const left=e.clientX+230<innerWidth?e.clientX+45:e.clientX-229;
  photo.style.left=Math.max(12,Math.min(innerWidth-196,left))+'px';
