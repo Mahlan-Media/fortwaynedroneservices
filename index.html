@@ -85,72 +85,57 @@ h1{font-size:11.4vw}
 .intro p{max-width:53ch;font-size:clamp(16px,1.3vw,22px)}
 .intro p a{text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
 .end{background-color:#27343c}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background:radial-gradient(ellipse at var(--px,50%) var(--py,50%),#453825,#101111 68%);opacity:0}
-body.departing::after{opacity:1;transition:opacity 230ms ease-in}
 </style>
 </head>
 <body>
 <div class="flight" aria-hidden="true">
-<svg viewBox="0 0 400 164" aria-hidden="true">
+<svg viewBox="0 0 400 182" aria-hidden="true">
 <defs>
-<linearGradient id="shell" x2="0" y2="1">
-<stop stop-color="#f4f6f7"/><stop offset=".35" stop-color="#b5bac0"/><stop offset=".72" stop-color="#848b93"/><stop offset="1" stop-color="#373b41"/>
-</linearGradient>
-<radialGradient id="glass"><stop stop-color="#070910"/><stop offset=".52" stop-color="#182e44"/><stop offset=".74" stop-color="#080a0f"/><stop offset="1" stop-color="#56626d"/></radialGradient>
-<linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#eff4f6"/><stop offset=".38" stop-color="#555c63"/><stop offset=".6" stop-color="#151b21"/><stop offset="1" stop-color="#92979c"/></linearGradient>
-<g id="motor">
-<ellipse rx="72" ry="8" fill="#ced8e444" stroke="#ffffff77"/>
-<path d="M-59 -5Q-84 0 -59 5M59 -5Q84 0 59 5" stroke="#ff7610" stroke-width="5" fill="none" opacity=".85"/>
-<g transform="scale(1 .16)"><g class="rotor"><path fill="#27292e" d="M-72 -7Q-32 -14 0 -5L72 -4V7Q32 14 0 5L-72 4Z"/><path fill="#ff7100" d="M-73 -10L-57 -12L-57 7L-73 6ZM73 10L57 12L57 -7L73 -6Z"/></g></g>
-<rect x="-13" y="1" width="26" height="21" rx="6" fill="url(#shell)"/>
-<ellipse rx="13" ry="5" fill="#24282c"/><ellipse cy="-2" rx="7" ry="3" fill="#979fa6"/>
+<linearGradient id="pearl" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".56" stop-color="#e1e8ed"/><stop offset="1" stop-color="#8294a6"/></linearGradient>
+<g id="wing" stroke="#1a2531" stroke-width="7" stroke-linejoin="round">
+<path d="M166 86L106 43L100 62L158 104" fill="#93a6b8"/>
+<path d="M68 68Q63 84 78 124H90L91 94L155 118L160 93Z" fill="url(#pearl)"/>
+<rect x="59" y="54" width="40" height="30" rx="12" fill="url(#pearl)"/>
 </g>
-<g id="arm">
-<path d="M102 40L181 70V83L97 52Z" fill="#51575f"/>
-<use href="#motor" transform="translate(101 32) scale(.78)"/>
-<path d="M65 68L169 82L165 101L84 80L80 126H70Z" fill="url(#shell)" stroke="#41464b" stroke-width="2"/>
-<path d="M87 68L148 80L145 85L87 74Z" fill="#e2e6e8"/><path d="M96 70L94 82M103 71L101 84" stroke="#50565c" stroke-width="2"/>
-<use href="#motor" x="76" y="54"/>
-<path stroke="#ff6744" stroke-width="5" d="M69 89H82"/>
-<path stroke="#181c20" stroke-width="7" d="M69 126H82"/>
+<g id="rotors">
+<ellipse rx="75" ry="12" fill="#c5e3ff" opacity=".42"/>
+<g transform="scale(1 .18)"><g class="rotor"><path d="M-73 0Q-73 -22 0 -8Q73 -18 73 0Q73 22 0 8Q-73 18 -73 0" fill="#253444"/></g></g>
+<ellipse rx="10" ry="7" fill="#42556a"/>
 </g>
-<g id="eye"><circle r="14" fill="url(#glass)" stroke="url(#rim)" stroke-width="3"/><circle r="7" fill="#040911"/><circle cx="-4" cy="-5" r="3" fill="#b9e6ff"/></g>
 </defs>
-<use href="#arm"/><use href="#arm" transform="translate(400) scale(-1 1)"/>
-<path d="M143 66Q151 40 179 39H221Q249 40 257 66L246 98L231 112H169L154 98Z" fill="url(#shell)" stroke="#464b51" stroke-width="2"/>
-<path d="M156 55L178 42H222L244 55L225 48H175Z" fill="#eceeef" opacity=".8"/>
-<rect x="176" y="48" width="48" height="12" rx="5" fill="#14181e"/>
-<path d="M145 65L187 71L178 91L153 86ZM255 65L213 71L222 91L247 86Z" fill="#1e2226"/>
-<use href="#eye" transform="translate(165 77) scale(.82)"/><use href="#eye" transform="translate(235 77) scale(.82)"/>
-<path d="M182 52H214" stroke="#556e88" stroke-width="2"/>
-<path d="M182 77L200 82L218 77L211 94H189Z" fill="#787f87"/>
-<rect x="171" y="85" width="58" height="55" rx="16" fill="#373d43"/>
-<rect x="175" y="86" width="50" height="72" rx="14" fill="#101419" stroke="url(#rim)" stroke-width="4"/><path d="M218 96v12" stroke="#ff7822" stroke-width="3"/>
-<use href="#eye" transform="translate(200 105) scale(.84)"/><use href="#eye" transform="translate(200 135) scale(1.23)"/>
+<g id="pair"><use href="#wing"/><use href="#rotors" transform="translate(79 52)"/><use href="#rotors" transform="translate(109 34) scale(.74)"/></g>
+<use href="#pair" transform="translate(400) scale(-1 1)"/>
+<rect x="125" y="41" width="150" height="94" rx="44" fill="url(#pearl)" stroke="#1a2531" stroke-width="7"/>
+<rect x="139" y="59" width="122" height="54" rx="27" fill="#162639"/>
+<g fill="#96edff"><rect x="162" y="70" width="15" height="30" rx="7"/><rect x="223" y="70" width="15" height="30" rx="7"/></g>
+<path d="M190 89Q200 101 210 89" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<rect x="166" y="117" width="68" height="58" rx="18" fill="#4e6177" stroke="#182433" stroke-width="7"/>
+<circle cx="200" cy="146" r="22" fill="#112135" stroke="#a2b7c8" stroke-width="4"/>
+<circle cx="200" cy="146" r="12" fill="#315478"/><circle cx="194" cy="139" r="6" fill="#fff"/>
 </svg></div>
 <header>
 <div class="back" aria-hidden="true"></div><div id="player" aria-hidden="true"></div><div class="shade"></div>
-<nav><a class="brand" href="https://www.mahlanmedia.com"><svg viewBox="0 0 52 30" aria-hidden="true"><path d="M0 28 16 2h7L7 28zm13 0L29 2h7L20 28zm13 0L42 2l10 26h-8l-4-11-7 11z"/></svg>Mahlan Media</a>
+<nav><a class="brand" target="_blank" rel="noopener" href="https://www.mahlanmedia.com"><svg viewBox="0 0 52 30" aria-hidden="true"><path d="M0 28 16 2h7L7 28zm13 0L29 2h7L20 28zm13 0L42 2l10 26h-8l-4-11-7 11z"/></svg>Mahlan Media</a>
 <div class="row"><a href="#services">Services</a><a href="#work">Local work</a><a href="#faq">FAQ</a></div>
-<a class="pill" href="https://www.mahlanmedia.com/contact">Get a quote ↗</a></nav>
+<a class="pill" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact">Get a quote ↗</a></nav>
 <div class="intro">
 
 <small>Northeast Indiana</small>
 <h1>Fort Wayne<br>Drone Services</h1>
-<p>This is Mahlan Media’s Fort Wayne page for aerial photography and video. Visit <a href="https://www.mahlanmedia.com/">MahlanMedia.com ↗</a> for contact information, bookings and our full list of services.</p>
-<div class="row"><a class="pill" href="https://www.mahlanmedia.com/portfolio">Explore our work ↗</a><a class="pill ghost" href="https://www.mahlanmedia.com/contact">Get a quote ↗</a></div>
+<p>This is Mahlan Media’s Fort Wayne page for aerial photography and video. Visit <a target="_blank" rel="noopener" href="https://www.mahlanmedia.com/">MahlanMedia.com ↗</a> for contact information, bookings and our full list of services.</p>
+<div class="row"><a class="pill" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/portfolio">Explore our work ↗</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact">Get a quote ↗</a></div>
 </div>
-<div class="bar"><a href="#services">↓ &nbsp; Explore services</a><div class="controls"><a href="https://www.youtube.com/watch?v=zH39I0GT5Ns">Watch reel ↗</a><button hidden id="toggle" aria-label="Play background video">▶</button></div></div>
+<div class="bar"><a href="#services">↓ &nbsp; Explore services</a><div class="controls"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=zH39I0GT5Ns">Watch reel ↗</a><button hidden id="toggle" aria-label="Play background video">▶</button></div></div>
 </header>
 <main>
 <section id="services"><small>Our services</small><h2>What are you filming?</h2>
 <div class="grid">
-<a class="tile" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=construction" aria-label="Construction — view portfolio"><img onerror="this.hidden=true" loading="lazy" alt="" src="construction.jpg"><span>↗</span><h3>Construction</h3><p>Compare the same angles month by month, from site prep to the final walkthrough.</p></a>
-<a class="tile" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=real-estate" aria-label="Real estate — view portfolio"><img onerror="this.hidden=true" loading="lazy" alt="" src="real-estate.jpg"><span>↗</span><h3>Real estate</h3><p>Show buyers the approach, the lot and the surrounding neighborhood in one flight.</p></a>
-<a class="tile" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=commercial" aria-label="Commercial — view portfolio"><img onerror="this.hidden=true" loading="lazy" alt="" src="commercial.jpg"><span>↗</span><h3>Commercial</h3><p>Introduce your facility, then bring viewers inside to see your team at work.</p></a>
-<a class="tile" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=events" aria-label="Events — request a quote"><img onerror="this.hidden=true" loading="lazy" alt="" src="events.jpg"><span>↗</span><h3>Events</h3><p>Open your recap with a wide view of the venue before cutting to the people who filled it.</p></a>
-<a class="tile" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=fpv-tours" aria-label="FPV tours — request a quote"><img onerror="this.hidden=true" loading="lazy" alt="" src="fpv.jpg"><span>↗</span><h3>FPV tours</h3><p>Fly through a showroom or production floor in one continuous shot.</p></a>
-<a class="tile" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=aerial-mapping" aria-label="Aerial mapping — request a quote"><img onerror="this.hidden=true" loading="lazy" alt="" src="mapping.jpg"><span>↗</span><h3>Aerial mapping</h3><p>See the full site in a stitched overhead image or explore it as a 3D model.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=construction" aria-label="Construction — view portfolio"><img onerror="this.hidden=true" loading="lazy" alt="" src="construction.jpg"><span>↗</span><h3>Construction</h3><p>Compare the same angles month by month, from site prep to the final walkthrough.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=real-estate" aria-label="Real estate — view portfolio"><img onerror="this.hidden=true" loading="lazy" alt="" src="real-estate.jpg"><span>↗</span><h3>Real estate</h3><p>Show buyers the approach, the lot and the surrounding neighborhood in one flight.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=commercial" aria-label="Commercial — view portfolio"><img onerror="this.hidden=true" loading="lazy" alt="" src="commercial.jpg"><span>↗</span><h3>Commercial</h3><p>Introduce your facility, then bring viewers inside to see your team at work.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=events" aria-label="Events — request a quote"><img onerror="this.hidden=true" loading="lazy" alt="" src="events.jpg"><span>↗</span><h3>Events</h3><p>Open your recap with a wide view of the venue before cutting to the people who filled it.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=fpv-tours" aria-label="FPV tours — request a quote"><img onerror="this.hidden=true" loading="lazy" alt="" src="fpv.jpg"><span>↗</span><h3>FPV tours</h3><p>Fly through a showroom or production floor in one continuous shot.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=aerial-mapping" aria-label="Aerial mapping — request a quote"><img onerror="this.hidden=true" loading="lazy" alt="" src="mapping.jpg"><span>↗</span><h3>Aerial mapping</h3><p>See the full site in a stitched overhead image or explore it as a 3D model.</p></a>
 </div></section>
 <section class="light" id="work"><small>Local work</small><h2>Made in Northeast Indiana</h2>
 <div class="grid">
@@ -158,7 +143,7 @@ body.departing::after{opacity:1;transition:opacity 230ms ease-in}
 <article><h3>Visit DeKalb</h3><p>A trails video helps visitors picture a day out north of Fort Wayne, showing where the paths lead and what the landscape looks like along the way.</p></article>
 <article><h3>County Line Church</h3><p>An outdoor baptism film brings the congregation back to the day through wide views of the gathering and close moments at the water.</p></article>
 </div>
-<a class="pill" href="https://www.mahlanmedia.com/portfolio">Full portfolio ↗</a>
+<a class="pill" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/portfolio">Full portfolio ↗</a>
 </section>
 <section id="faq"><small>Mahlan Dircksen · FAA Part 107 pilot</small><h2>Before your flight</h2>
 <details><summary>How much does a drone shoot cost?</summary><p>$50 per hour.</p></details>
@@ -166,9 +151,9 @@ body.departing::after{opacity:1;transition:opacity 230ms ease-in}
 <details><summary>How far do you travel?</summary><p>I can travel anywhere if the project budget covers travel. For trips under 100 miles, I charge $1 per mile. For 100 miles or more, contact me for a travel quote.</p></details>
 <details><summary>When will I receive my footage?</summary><p>Delivery takes 2 days to 2 weeks, depending on when I receive payment.</p></details>
 </section>
-<section class="end"><small>10+ years of flying</small><h2>Let’s plan your shoot.</h2><a class="pill" href="https://www.mahlanmedia.com/contact">Start a project ↗</a></section>
+<section class="end"><small>10+ years of flying</small><h2>Let’s plan your shoot.</h2><a class="pill" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact">Start a project ↗</a></section>
 </main>
-<footer><a href="https://www.mahlanmedia.com">© Mahlan Media LLC</a><a href="https://www.mahlanmedia.com/about">Meet Mahlan ↗</a><a href="https://www.mahlanmedia.com">MahlanMedia.com ↗</a></footer>
+<footer><a target="_blank" rel="noopener" href="https://www.mahlanmedia.com">© Mahlan Media LLC</a><a target="_blank" rel="noopener" href="https://www.mahlanmedia.com/about">Meet Mahlan ↗</a><a target="_blank" rel="noopener" href="https://www.mahlanmedia.com">MahlanMedia.com ↗</a></footer>
 <script>
 const drone=document.querySelector('.flight');
 const desktop=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
@@ -178,19 +163,19 @@ window.addEventListener('scroll',()=>{
  const change=window.scrollY-lastScroll;
  lastScroll=window.scrollY;
  if(!desktop.matches||!drone.classList.contains('active'))return;
- drift=Math.max(-14,Math.min(14,drift-change*.12));
+ drift=Math.max(-78,Math.min(78,drift-change*.66));
  if(!raf){last=performance.now();raf=requestAnimationFrame(fly)}
 },{passive:true});
 function renderDrone(){
  const bank=18*Math.tanh(vx/700);
- drone.style.transform='translate3d('+x+'px,'+(y+drift)+'px,0) translate(-50%,-50%) rotate('+bank+'deg)';
+ drone.style.transform='translate3d('+x+'px,'+(y+drift*Math.min(1,Math.max(0,(drift<0?y:innerHeight-y)-22)/78))+'px,0) translate(-50%,-50%) rotate('+bank+'deg)';
 }
 function fly(now){
  const dt=Math.min(.032,Math.max(0,(now-last)/1000));
  last=now;
- drift*=Math.exp(-dt*9);
+ drift*=Math.exp(-dt*5.5);
  vx+=((tx-x)*115-17*vx)*dt;
- vy+=((ty-y)*115-17*vy)*dt;
+ vy+=((ty-y)*94-13*vy)*dt;
  x+=vx*dt; y+=vy*dt;
  renderDrone();
  if(Math.hypot(tx-x,ty-y,vx,vy,drift)>.1)raf=requestAnimationFrame(fly);
@@ -214,28 +199,6 @@ window.addEventListener('blur',park);
 window.addEventListener('resize',park);
 desktop.addEventListener('change',park);
 
-let leaving=0,restore=0;
-function reveal(){
- clearTimeout(leaving);clearTimeout(restore);leaving=restore=0;
- document.body.classList.remove('departing');
-}
-window.addEventListener('pageshow',reveal);
-document.addEventListener('click',e=>{
- if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
- const link=e.target.closest('a[href]');
- if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self')||
-    !['https:','http:'].includes(link.protocol)||link.origin===location.origin||
-    matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- e.preventDefault();
- if(leaving)return;
- document.body.style.setProperty('--px',e.detail?e.clientX+'px':'50%');
- document.body.style.setProperty('--py',e.detail?e.clientY+'px':'50%');
- document.body.classList.add('departing');
- leaving=setTimeout(()=>{
-  restore=setTimeout(reveal,1600);
-  location.assign(link.href);
- },240);
-});
 const frame=document.querySelector('#player'), button=document.querySelector('#toggle');
 let video,playing=false;
 function fit(){
