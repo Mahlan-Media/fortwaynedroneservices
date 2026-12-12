@@ -1,62 +1,540 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fort Wayne Drone Photography & Video | Mahlan Media LLC</title>
-<meta name="description" content="Mahlan Media LLC films construction sites, commercial properties and events in Fort Wayne, Auburn and across Northeast Indiana.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fort Wayne Drone Services | Mahlan Media</title>
+<meta name="description" content="Drone photography and video in Fort Wayne, Indiana. Explore Mahlan Media’s construction updates, real estate photography, FPV tours and event films.">
 <link rel="canonical" href="https://fortwaynedroneservices.com/">
-<meta property="og:image" content="https://i.ytimg.com/vi/zH39I0GT5Ns/hqdefault.jpg">
+<meta property="og:image" content="https://fortwaynedroneservices.com/hero.jpg">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101212;color:#faf8f3;font:17px/1.55 Arial,sans-serif;--gold:#ffcf70}
-a{color:inherit;text-decoration:none}
-header,section,footer{padding:6vw}
-header{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:92svh;padding-top:0;background:#192525}
-header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#060909cb,transparent),linear-gradient(#07090999,transparent 35%,#080b0bd9),url(https://i.ytimg.com/vi/zH39I0GT5Ns/hqdefault.jpg) center/cover}
-nav,footer,.actions{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
-nav{padding:25px 0;border-bottom:1px solid #ffffff55;font-size:15px}
-.brand{margin-right:auto;font-weight:900;letter-spacing:-1px;font-size:23px}
-b,small,summary:hover,a:hover{color:var(--gold)}
-small{font: bold 12px/1.6 monospace;letter-spacing:2px;text-transform:uppercase}
-main{padding-top:12vh}
-h1,h2,h3{letter-spacing:-.055em;line-height:.98;margin:.25em 0}
-h1{font-size:clamp(48px,8vw,138px)}
-h2{font-size:clamp(40px,5vw,90px)}
-h3{font-size:30px}
-p{max-width:55ch}
-.actions{margin-top:32px;gap:24px}
-.cta{background:var(--gold);padding:14px 23px;border-radius:40px;color:#151515;font-weight:bold}
-.cta:hover{background:white;color:black}
-.light{background:#f5f3ed;color:#191c1b}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:48px}
-article,details{border-top:1px solid #8887;padding:24px 0}
-article small{color:#856021}
-article p{color:#4d504d}
-iframe{width:100%;aspect-ratio:16/9;border:0}
-summary{cursor:pointer;font-size:21px;font-weight:bold}
-footer{justify-content:space-between;border-top:1px solid #fff3;font-size:14px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}nav{gap:14px}nav a:nth-child(2){display:none}section,footer{padding-block:54px}header{padding-bottom:56px}.brand{font-size:20px}.actions{font-size:15px}}
-</style></head>
+:root{--gold:#f5ce80;--pad:clamp(22px,6vw,120px);color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:#101111;color:#faf9f6;font:17px/1.55 "Helvetica Neue",Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:0;font:inherit;padding:0}
+nav,.row,footer,.controls,.brand,.pill,.bar{display:flex;align-items:center;gap:24px}
+nav,.bar,footer{justify-content:space-between}
+header{height:max(700px,100svh);display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;padding:24px var(--pad) 38px;background:linear-gradient(155deg,#34526a,#be8f67 47%,#303f43 63%,#192022)}
+.back,.shade,#player{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.back{background:url(hero.jpg) center/cover}
+#player{width:100%;height:100%;overflow:hidden;opacity:0;transition:opacity .8s;z-index:-1}
+#player iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0}
+.shade{z-index:0;background:linear-gradient(90deg,#060a0e94,transparent 92%),linear-gradient(0deg,#070b0fbb,transparent 65%,#070b0f44)}
+header>*:not(.back,.shade,#player,.sunlight){position:relative}
+nav{border:1px solid #ffffff30;background:#181b1e55;backdrop-filter:blur(22px);border-radius:50px;padding:10px 12px 10px 24px;font-size:15px}
+.brand{gap:10px;font-size:21px;font-weight:650;letter-spacing:-1px}
+.brand svg{width:39px;fill:var(--gold)}
+.pill{display:inline-flex;background:var(--gold);color:#161513;font-weight:600;border-radius:50px;padding:15px 24px;font-size:15px;gap:20px;transition:.25s}
+nav .pill{padding:11px 20px}
+.pill:hover{background:white;transform:translateY(-2px)}
+nav .row a:hover,footer a:hover,summary:hover{color:var(--gold)}
+small{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+small:before{content:'';display:inline-block;width:36px;height:1px;background:currentColor;vertical-align:middle;margin-right:14px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.06em;line-height:1;font-weight:500;text-wrap:balance}
+h1{font-size:clamp(50px,8.4vw,160px);margin:22px 0;line-height:.94}
+h2{font-size:clamp(39px,5vw,92px);margin:16px 0 38px}
+h3{font-size:clamp(27px,2.4vw,50px)}
+.intro p{font-size:clamp(17px,1.45vw,26px);max-width:42ch;text-shadow:0 1px 6px #0006}
+.intro .row{margin-top:32px}
+.ghost{background:#1212124d;color:white;border:1px solid #fff7;backdrop-filter:blur(10px)}
+.ghost:hover{color:black}
+.bar{border-top:1px solid #fff5;padding-top:18px;font:12px monospace;text-transform:uppercase;letter-spacing:1.5px}
+.controls{gap:12px}
+#toggle{border:1px solid #fff7;border-radius:50%;width:41px;height:41px;font:16px Arial}
+section{padding:clamp(64px,8vw,155px) var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:end;padding:26px;min-height:clamp(330px,30vw,540px);border-radius:16px;background:#263436}
+.tile img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2;transition:transform .7s;transform:scale(1)}
+.tile:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#090b0ddd 80%);z-index:-1}
+.tile:hover img,.tile:focus img{transform:scale(1.07)}
+.tile span{position:absolute;top:20px;right:20px;border:1px solid #fff8;border-radius:50%;padding:6px 13px;background:#0004}
+.tile p,article p,details p{margin-top:14px;color:#dbdcd9;font-size:16px;max-width:62ch}
+.light{background:#f6f4ef;color:#191a19}
+.light small{color:#79511b}
+article{border-top:1px solid #aaa;padding-top:28px}
+article p{color:#464946}
+.light .pill{margin-top:32px;background:#191919;color:white}
+details{border-top:1px solid #fff3;padding:22px 0}
+summary{list-style:none;cursor:pointer;font-size:clamp(18px,2vw,30px);letter-spacing:-.035em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right;color:var(--gold)}
+details[open] summary:after{content:'−'}
+.end{background:linear-gradient(#0b161bb5,#0b1015c9),url(footer.jpg) center/cover;text-align:center}
+footer{padding:32px var(--pad);flex-wrap:wrap;font-size:14px}
+@media(max-width:850px){nav .row{display:none}.grid{grid-template-columns:1fr 1fr}article:last-child{grid-column:1/-1}}
+@media(max-width:600px){
+header{height:max(630px,100svh);padding-block:16px 25px}
+nav{padding:8px 8px 8px 14px;gap:4px}
+.brand{font-size:17px;gap:6px}.brand svg{width:28px}
+.pill,nav .pill{font-size:13px;padding:12px 14px;gap:7px}
+.intro .row{gap:10px;flex-wrap:wrap}
+h1{font-size:11.4vw}
+.grid{grid-template-columns:1fr;gap:22px}
+.bar,small{font-size:10px;letter-spacing:1px}
+.bar>a{font-size:0}.bar>a:after{content:'↓';font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+.flight{position:fixed;left:0;top:0;width:86px;pointer-events:none;z-index:50;display:none;will-change:transform}
+.flight svg{display:block;width:100%;transform-origin:center}
+.rotor{animation:spin .13s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.flight.active{display:block}}
+.intro p{max-width:53ch;font-size:clamp(16px,1.3vw,22px)}
+.intro p a{text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
+.end{background-color:#27343c}
+.sunlight{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.sunlight::before,.sunlight::after{content:"";position:absolute;inset:-30%;transform-origin:69% 17%;animation:sunSweep 19.1667s ease-in-out infinite}
+.sunlight::before{background:radial-gradient(ellipse 34% 46% at 69% 17%,#fff4caec,#ffbc6459 40%,transparent 90%);animation-duration:38.3333s}
+.sunlight::after{background:conic-gradient(from 0deg at 69% 17%,transparent 140deg,#ffedb42b 160deg,transparent 169deg,#ffdc9055 179deg,transparent 185deg,#ffefd160 193deg,transparent 197deg,#ffd79224 200deg,transparent 204deg,#ffdc9166 215deg,transparent 224deg,#ffe4b535 230deg,transparent 247deg);mask-image:radial-gradient(ellipse 50% 69% at 69% 17%,black 6%,transparent 98%)}
+@keyframes sunSweep{
+ 0%,100%{transform:translate(0,0) rotate(-12deg);opacity:.68}
+ 34%{transform:translate(-6%,4%) rotate(9deg);opacity:.95}
+ 69%{transform:translate(4%,2%) rotate(21deg);opacity:.54}
+}
+@media(prefers-reduced-motion:reduce){.sunlight::before,.sunlight::after{animation:none;opacity:.55}}
+.signal{position:absolute;left:50%;margin-left:-14px;width:28px;text-align:center;font:bold 21px/1 Arial;color:#ffdb84;text-shadow:0 1px 4px #101111;opacity:0}
+.snapshot{position:fixed;z-index:49;pointer-events:none;width:184px;padding:10px 10px 16px;background:#fffaf0;color:#202326;text-align:center;box-shadow:0 12px 32px #0006;border-radius:3px;font:italic bold 17px Georgia,serif;transform:rotate(-5deg)}
+.snapshot svg{display:block;width:100%;margin-bottom:13px;background:linear-gradient(150deg,#172b3d,#496478 65%,#f2bb78)}
+.snapshot small{display:block;font:9px monospace;letter-spacing:1.4px;color:#585346;margin-top:9px}
+.snapshot small:before{display:none}
+.bulb,.phew{position:absolute;opacity:0;pointer-events:none}
+.bulb{left:50%;top:80%;width:260px;height:260px;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 6%,#fffdebbb 15%,#fff8db55 38%,transparent 70%)}
+.phew{left:50%;top:-36px;border-radius:16px;background:#fff9eb;color:#172635;padding:5px 12px;font:bold 15px/1.3 Arial;box-shadow:0 3px 12px #0003}
+.phew:after{content:'';position:absolute;bottom:-5px;left:44%;border:6px solid transparent;border-top-color:#fff9eb;border-bottom:0}
+.phew.below{top:47px}.phew.below:after{top:-5px;bottom:auto;transform:rotate(180deg)}
+.focusRing{position:absolute;inset:-24px -16px;opacity:0;filter:drop-shadow(0 1px 3px #1119);pointer-events:none}
+.focusRing i{position:absolute;width:17px;height:17px;border:solid currentColor;border-width:3px 0 0 3px}
+.focusRing i:nth-child(2){right:0;transform:rotate(90deg)}
+.focusRing i:nth-child(3){bottom:0;right:0;transform:rotate(180deg)}
+.focusRing i:last-child{bottom:0;transform:rotate(270deg)}
+</style>
+</head>
 <body>
+<div class="snapshot" hidden role="status">
+<svg viewBox="0 0 164 148" fill="none" stroke="#fff7e4" stroke-linecap="round" aria-hidden="true">
+<path d="M12 29V12H29M135 12H152V29M12 119V136H29M135 136H152V119"/>
+<g stroke-width="3"><circle cx="82" cy="59" r="26"/><path d="M33 130C35 80 129 80 131 130"/></g>
+<path d="M122 26v21m-10-10h20M39 60v12m-6-6h12" stroke="#ffdb88" stroke-width="2"/>
+</svg>
+<span id="caption">Look at you glow!</span>
+<small>Mahlan Media · ★</small></div>
+<div class="flight" aria-hidden="true"><span class="signal"></span>
+<svg viewBox="0 0 400 182" aria-hidden="true">
+<defs>
+<linearGradient id="pearl" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".56" stop-color="#e1e8ed"/><stop offset="1" stop-color="#8294a6"/></linearGradient>
+<g id="wing" stroke="#1a2531" stroke-width="7" stroke-linejoin="round">
+<path d="M166 86L106 43L100 62L158 104" fill="#93a6b8"/>
+<path d="M68 68Q63 84 78 124H90L91 94L155 118L160 93Z" fill="url(#pearl)"/>
+<rect x="59" y="54" width="40" height="30" rx="12" fill="url(#pearl)"/>
+</g>
+<g id="rotors">
+<ellipse rx="75" ry="12" fill="#c5e3ff" opacity=".42"/>
+<g transform="scale(1 .18)"><g class="rotor"><path d="M-73 0Q-73 -22 0 -8Q73 -18 73 0Q73 22 0 8Q-73 18 -73 0" fill="#253444"/></g></g>
+<ellipse rx="10" ry="7" fill="#42556a"/>
+</g>
+</defs>
+<g id="pair"><use href="#wing"/><use href="#rotors" transform="translate(79 52)"/><use href="#rotors" transform="translate(109 34) scale(.74)"/></g>
+<use href="#pair" transform="translate(400) scale(-1 1)"/>
+<path d="M143 85L162 62Q168 56 181 56H219Q232 56 238 62L257 85L245 109L227 123H173L155 109Z" fill="url(#pearl)" stroke="#1a2531" stroke-width="7" stroke-linejoin="round"/>
+<path d="M161 84L179 66H221L239 84Z" fill="#fff" opacity=".72"/>
+<path d="M155 94L179 102H221L245 94L228 114H172Z" fill="#758798"/>
+<path d="M188 83H212" stroke="#405568" stroke-width="6" stroke-linecap="round"/>
+<rect x="166" y="117" width="68" height="58" rx="18" fill="#4e6177" stroke="#182433" stroke-width="7"/>
+<circle cx="200" cy="146" r="22" fill="#112135" stroke="#a2b7c8" stroke-width="4"/>
+<circle cx="200" cy="146" r="12" fill="#315478"/><circle cx="194" cy="139" r="6" fill="#fff"/>
+</svg><span class="focusRing"><i></i><i></i><i></i><i></i></span><span class="bulb"></span><span class="phew">phew</span></div>
 <header>
-<nav><a class="brand" href="https://www.mahlanmedia.com"><b>◢</b> Mahlan Media</a><a href="#services">Services</a><a href="#work">Films</a><a href="https://www.mahlanmedia.com/contact">Get a quote ↗</a></nav>
-<main><small>FAA Part 107 pilot &nbsp; / &nbsp; Northeast Indiana</small>
-<h1>Fort Wayne<br>drone video<br>& photography<b>.</b></h1>
-<p>Mahlan Media LLC films construction sites, commercial properties and events in Fort Wayne, Auburn and across Northeast Indiana.</p>
-<div class="actions"><a class="cta" href="https://www.mahlanmedia.com">Visit Mahlan Media ↗</a><a href="#work">▶ &nbsp; Watch our work</a></div></main>
+<div class="back" aria-hidden="true"></div><div id="player" aria-hidden="true"></div><div class="sunlight" aria-hidden="true"></div><div class="shade"></div>
+<nav><a class="brand" target="_blank" rel="noopener" href="https://www.mahlanmedia.com"><svg viewBox="0 0 52 30" aria-hidden="true"><path d="M0 28 16 2h7L7 28zm13 0L29 2h7L20 28zm13 0L42 2l10 26h-8l-4-11-7 11z"/></svg>Mahlan Media</a>
+<div class="row"><a href="#services">Services</a><a href="#work">Local work</a><a href="#faq">FAQ</a></div>
+<a class="pill" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact">Get a quote ↗</a></nav>
+<div class="intro">
+
+<small>Northeast Indiana</small>
+<h1>Fort Wayne<br>Drone Services</h1>
+<p>This is Mahlan Media’s Fort Wayne page for aerial photography and video. Visit <a target="_blank" rel="noopener" href="https://www.mahlanmedia.com/">MahlanMedia.com ↗</a> for contact information, bookings and our full list of services.</p>
+<div class="row"><a class="pill" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/portfolio">Explore our work ↗</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact">Get a quote ↗</a></div>
+</div>
+<div class="bar"><a href="#services">↓ &nbsp; Explore services</a><div class="controls"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=zH39I0GT5Ns">Watch reel ↗</a><button hidden id="toggle" aria-label="Play background video">▶</button></div></div>
 </header>
-<section class="light" id="services"><h2>Around Fort Wayne</h2>
-<div class="grid"><article><small>01 /</small><h3>Construction updates</h3><p>Keep owners up to date from the first excavation to the final walkthrough. Repeat the same camera angles each month so crews can compare progress.</p></article>
-<article><small>02 /</small><h3>Property listings</h3><p>Show how a building sits on its lot, where trucks enter and how the property connects to nearby roads.</p></article>
-<article><small>03 /</small><h3>Local events</h3><p>Open your recap with a wide shot of the venue, then cut to ground footage of the people who brought it to life.</p></article></div>
-<p>Serving Fort Wayne, New Haven, Auburn, Angola, Kendallville, Columbia City, Huntington, Decatur, Bluffton and Warsaw.</p></section>
-<section id="work"><small>Mahlan Media LLC</small><h2>Selected films</h2>
-<div class="grid"><iframe loading="lazy" title="Mahlan Media film 1" src="https://www.youtube-nocookie.com/embed/zH39I0GT5Ns" allowfullscreen></iframe>
-<iframe loading="lazy" title="Mahlan Media film 2" src="https://www.youtube-nocookie.com/embed/d9L_lhgTwI8" allowfullscreen></iframe>
-<iframe loading="lazy" title="Mahlan Media film 3" src="https://www.youtube-nocookie.com/embed/lu--tOHywhc" allowfullscreen></iframe></div>
-<div class="actions"><a href="https://www.mahlanmedia.com/portfolio">Explore the portfolio ↗</a></div></section>
-<section class="light"><h2>Planning a shoot</h2>
-<details><summary>Can you film at my Fort Wayne location?</summary><p>Send the street address and the views you need. Mahlan will check the airspace and site conditions before confirming the flight.</p></details>
-<details><summary>What should I include in a quote request?</summary><p>Share your location, deadline and intended use. Mention whether you need still photos, raw footage or an edited film.</p></details>
-<div class="actions"><a class="cta" href="https://www.mahlanmedia.com/contact">Request a quote ↗</a></div></section>
-<footer><a href="https://www.mahlanmedia.com">© Mahlan Media LLC ↗</a>Fort Wayne, Indiana</footer>
+<main>
+<section id="services"><small>Our services</small><h2>What are you filming?</h2>
+<div class="grid">
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=construction" aria-label="Construction — view portfolio"><img onerror="this.hidden=true" loading="lazy" alt="" src="construction.jpg"><span>↗</span><h3>Construction</h3><p>Compare the same angles month by month, from site prep to the final walkthrough.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=real-estate" aria-label="Real estate — view portfolio"><img onerror="this.hidden=true" loading="lazy" alt="" src="real-estate.jpg"><span>↗</span><h3>Real estate</h3><p>Show buyers the approach, the lot and the surrounding neighborhood in one flight.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=commercial" aria-label="Commercial — view portfolio"><img onerror="this.hidden=true" loading="lazy" alt="" src="commercial.jpg"><span>↗</span><h3>Commercial</h3><p>Introduce your facility, then bring viewers inside to see your team at work.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=events" aria-label="Events — request a quote"><img onerror="this.hidden=true" loading="lazy" alt="" src="events.jpg"><span>↗</span><h3>Events</h3><p>Open your recap with a wide view of the venue before cutting to the people who filled it.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=fpv-tours" aria-label="FPV tours — request a quote"><img onerror="this.hidden=true" loading="lazy" alt="" src="fpv.jpg"><span>↗</span><h3>FPV tours</h3><p>Fly through a showroom or production floor in one continuous shot.</p></a>
+<a class="tile" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=aerial-mapping" aria-label="Aerial mapping — request a quote"><img onerror="this.hidden=true" loading="lazy" alt="" src="mapping.jpg"><span>↗</span><h3>Aerial mapping</h3><p>See the full site in a stitched overhead image or explore it as a 3D model.</p></a>
+</div></section>
+<section class="light" id="work"><small>Local work</small><h2>Made in Northeast Indiana</h2>
+<div class="grid">
+<article><h3>FCI Construction</h3><p>Monthly videos follow changing job sites. Repeating the same flight angles makes it easy for owners to compare milestones without driving to the site.</p></article>
+<article><h3>Visit DeKalb</h3><p>A trails video helps visitors picture a day out north of Fort Wayne, showing where the paths lead and what the landscape looks like along the way.</p></article>
+<article><h3>County Line Church</h3><p>An outdoor baptism film brings the congregation back to the day through wide views of the gathering and close moments at the water.</p></article>
+</div>
+<a class="pill" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/portfolio">Full portfolio ↗</a>
+</section>
+<section id="faq"><small>Mahlan Dircksen · FAA Part 107 pilot</small><h2>Before your flight</h2>
+<details><summary>How much does a drone shoot cost?</summary><p>$50 per hour.</p></details>
+<details><summary>Can you fly downtown in Fort Wayne?</summary><p>Yes. Please book in advance so I have time to notify the city and confirm the flight details.</p></details>
+<details><summary>How far do you travel?</summary><p>I can travel anywhere if the project budget covers travel. For trips under 100 miles, I charge $1 per mile. For 100 miles or more, contact me for a travel quote.</p></details>
+<details><summary>When will I receive my footage?</summary><p>Delivery takes 2 days to 2 weeks, depending on when I receive payment.</p></details>
+</section>
+<section class="end"><small>10+ years of flying</small><h2>Let’s plan your shoot.</h2><a class="pill" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact">Start a project ↗</a></section>
+</main>
+<footer><a target="_blank" rel="noopener" href="https://www.mahlanmedia.com">© Mahlan Media LLC</a><a target="_blank" rel="noopener" href="https://www.mahlanmedia.com/about">Meet Mahlan ↗</a><a target="_blank" rel="noopener" href="https://www.mahlanmedia.com">MahlanMedia.com ↗</a></footer>
+<script>
+const drone=document.querySelector('.flight');
+const desktop=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+let x=0,y=0,vx=0,vy=0,tx=0,ty=0,last=0,raf=0;
+let lastScroll=window.scrollY,drift=0,rebound=0;
+window.addEventListener('scroll',()=>{
+ const change=window.scrollY-lastScroll;
+ lastScroll=window.scrollY;
+ if(intro||edge||!desktop.matches||!drone.classList.contains('active'))return;
+ // Scroll displacement has its own spring, independent of cursor tracking.
+ const limit=Math.min(196,innerHeight*.34);
+ const delta=-change*.88;
+ if(delta*drift<0)rebound*=.55;
+ const room=Math.max(0,limit-Math.sign(delta)*drift);
+ if(room>0)drift+=Math.sign(delta)*room*(-Math.expm1(-Math.abs(delta)/room));
+ if(!raf){last=performance.now();raf=requestAnimationFrame(fly)}
+},{passive:true});
+let spin=null,bubble,anchor,vector,shakeStart=null,lastTurn=null,cooldown=0;
+const relief=drone.querySelector('.phew');
+function clearShake(){
+ if(spin)cooldown=performance.now()+5000;
+ anchor=vector=null;shakeStart=lastTurn=null;spin=null;bubble?.cancel();
+}
+function detectShake(e){
+ const t=performance.now();
+ if(intro||spin||t<cooldown)return;
+ const p={x:e.clientX,y:e.clientY,t};
+ if(!anchor||t-anchor.t>260){anchor=p;shakeStart=lastTurn=vector=null;return}
+ const dx=p.x-anchor.x,dy=p.y-anchor.y,len=Math.hypot(dx,dy);
+ if(len<36)return;
+ anchor=p;
+ const reversed=vector&&vector.x*dx+vector.y*dy<-.45*len;
+ vector={x:dx/len,y:dy/len};
+ if(!reversed)return;
+ if(lastTurn===null||t-lastTurn>380)shakeStart=t;
+ lastTurn=t;
+ if(t-shakeStart<2100)return;
+ clearShake();flip?.cancel();reaction?.cancel();flash?.cancel();
+
+ const dir=x<innerWidth/2?1:-1;
+ const floor=innerHeight-34;
+ const start=Math.min(floor-100,Math.max(70,y));
+ const side=x+dir*Math.min(125,innerWidth*.18);
+ spin={start:performance.now(),dir,keys:[
+  [0,x,y,0],[.11,x-dir*30,start-46,-38],
+  [.32,side,start+(floor-start)*.32,325],
+  [.52,side-dir*56,floor-42,628],[.61,side,floor,754],
+  [.71,side+dir*26,floor-64,698],[.84,side,floor-112,729],[1,0,0,720]
+ ]};
+}
+function renderDrone(){
+ if(spin){
+  const t=Math.max(0,performance.now()-spin.start)/1730;
+  if(t<1){
+   const k=spin.keys;
+   k[k.length-1]=[1,x,y,720];
+   const i=k.findIndex(v=>v[0]>t),a=k[i-1],b=k[i];
+   const u=(t-a[0])/(b[0]-a[0]);
+   const f=u*u*(3-2*u),mix=n=>a[n]+(b[n]-a[n])*f;
+   drone.style.transform='translate3d('+mix(1)+'px,'+mix(2)+'px,0) translate(-50%,-50%) rotate('+spin.dir*mix(3)+'deg)';
+   return;
+  }
+  spin=null;
+  cooldown=performance.now()+5000;
+  relief.classList.toggle('below',y<60);
+  relief.style.left=Math.max(36-x,Math.min(0,innerWidth-36-x))+43+'px';
+  bubble=relief.animate([0,1,1,0].map((opacity,i)=>({opacity,offset:[0,.12,.8,1][i],transform:'translateX(-50%) scale('+[.6,1,1,.92][i]+')'})),{duration:1550});
+ }
+ if(intro){
+  const elapsed=performance.now()-intro.start;
+  if(elapsed<0){drone.style.transform='translate3d(-1000px,-1000px,0)';return}
+  const t=Math.min(1,elapsed/2600);
+  const side=intro.side,w=innerWidth,h=innerHeight;
+  const radius=Math.min(142,w*.18,h*.19);
+  const cx=w*.5,cy=h*.43;
+  const smooth=u=>u*u*(3-2*u);
+  let px,py,scale,roll;
+  if(t<.36){
+   const u=t/.36,v=1-u;
+   px=cx+side*(v*v*(w*.52+160)+2*v*u*w*.28);
+   py=cy+radius+v*v*(h+100-cy-radius)-Math.sin(Math.PI*u)*radius*.38;
+   roll=side*26*v;
+  }else if(t<.77){
+   const a=(t-.36)/.41*2*Math.PI;
+   px=cx-side*radius*Math.sin(a);
+   py=cy+radius*Math.cos(a);
+   roll=side*a*180/Math.PI;
+  }else{
+   const u=(t-.77)/.23,k=smooth(u);
+   px=cx+(x-cx)*k-side*radius*.55*Math.sin(Math.PI*u)*(1-u);
+   py=cy+radius+(y-cy-radius)*k-22*Math.sin(Math.PI*u);
+   roll=side*360+12*Math.sin(Math.PI*u)*Math.sign(x-cx);
+  }
+  scale=1+6.5*Math.pow(1-t,2.6);
+  drone.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%) rotate('+roll+'deg) scale('+scale+')';
+  if(t<1)return;
+  intro=null;
+ }
+ const bank=18*Math.tanh(vx/700);
+ // Ease into the viewport edges without a hard stop.
+ const space=Math.max(0,(drift<0?y:innerHeight-y)-6);
+ const offset=space?space*Math.tanh(drift/space):0;
+ drone.style.transform='translate3d('+x+'px,'+(y+offset)+'px,0) translate(-50%,-50%) rotate('+bank+'deg)';
+}
+function fly(now){
+ const dt=Math.min(.032,Math.max(0,(now-last)/1000));
+ last=now;
+ rebound+=(-75*drift-8.33*rebound)*dt;
+ drift+=rebound*dt;
+ vx+=((tx-x)*115-17*vx)*dt;
+ vy+=((ty-y)*94-13*vy)*dt;
+ x+=vx*dt; y+=vy*dt;
+ renderDrone();
+ if(spin||intro||Math.hypot(tx-x,ty-y,vx,vy,drift,rebound)>.1)raf=requestAnimationFrame(fly);
+ else{x=tx;y=ty;vx=vy=rebound=drift=raf=0;renderDrone()}
+}
+let edge='',returnTimer=0,idleTimer=0,flip=null;
+function wake(){
+ if(!raf){last=performance.now();raf=requestAnimationFrame(fly)}
+}
+let edgeTimer=0,gesture=null;
+const craft=drone.querySelector('svg');
+const signal=drone.querySelector('.signal');
+let reaction,flash,greeted=false,intro=null;
+const moves={
+ reunion:[850,'0 0','14 -18','-12 -6','8 -14','0 0'],
+ curious:[540,'0 0','-13 -6','-10 -5','0 0'],
+ nod:[480,'0 0','0 7','0 -2','0 5','0 0'],
+ shutter:[320,'0 0','-3 3','3 -3','0 0'],
+ wiggle:[630,'0 0','-17 0','17 0','-13 0','10 0','0 0'],
+ landing:[820,'0 0','0 13','0 7','0 10','0 0']
+};
+function react(name,mark=''){
+ if(intro||spin)return;
+ if(edge||!desktop.matches||!drone.classList.contains('active')||flip?.playState==='running')return;
+ reaction?.cancel();flash?.cancel();
+ const [duration,...poses]=moves[name];
+ const side=ty<75?-1:1;
+ reaction=craft.animate(poses.map(p=>{
+  const [angle,h]=p.split(' ').map(Number);
+  return {transform:'translateY('+h*side+'px) rotate('+angle+'deg)',easing:'ease-in-out'};
+ }),{duration});
+ if(!mark)return;
+ signal.textContent=mark;
+ signal.style.top=side===1?'-26px':'40px';
+ flash=signal.animate([{opacity:0,transform:'scale(.45)'},{opacity:1,transform:'scale(1.2)',offset:.32},{opacity:1,offset:.65},{opacity:0,transform:'translateY('+(-12*side)+'px)'}],{duration:duration+180});
+}
+const photo=document.querySelector('.snapshot');
+let printAnimation,focusAnimation,bulbAnimation;
+let taps=[],golden=false;
+function checkGold(e){
+ if(golden||!desktop.matches||e.button!==0||!e.detail||e.target.closest('a,button,summary,input,textarea,select,[contenteditable]'))return;
+ taps=taps.filter(time=>e.timeStamp-time<=2000);
+ taps.push(e.timeStamp);
+ if(taps.length<5)return;
+ golden=true;
+ const disc=craft.querySelector('#rotors ellipse');
+ disc.setAttribute('fill','#ffcc42');
+ disc.setAttribute('opacity','.8');
+ disc.setAttribute('stroke','#fff2a2');
+ disc.setAttribute('stroke-width','3');
+ craft.querySelector('#rotors .rotor path').setAttribute('fill','#ffad00');
+ react('wiggle','★');
+ return true;
+}
+const captions=['Look at you glow!','You light up the frame!','That one’s a keeper.','You make this look easy.','Yep, cover material.','The camera loves you!','Definitely portfolio worthy.','No editing needed.'];
+const caption=document.querySelector('#caption');
+caption.textContent='';
+document.addEventListener('contextmenu',e=>{
+ if(e.button!==2||e.shiftKey||!desktop.matches||e.defaultPrevented||
+    e.target.closest('a,button,summary,input,textarea,select,img,video,[contenteditable]')||
+    window.getSelection()?.toString())return;
+ e.preventDefault();
+ if(intro){intro=null;renderDrone()}
+ clearShake();renderDrone();
+ focusAnimation?.cancel();bulbAnimation?.cancel();
+ focusAnimation=drone.querySelector('.focusRing').animate([
+  {opacity:0,transform:'scale(1.55)',color:'#fff'},
+  {opacity:1,transform:'scale(1)',color:'#fff',offset:.5},
+  {opacity:1,transform:'scale(.91)',color:'#80ffaf',offset:.7},
+  {opacity:1,transform:'scale(.91)',color:'#80ffaf',offset:.94},
+  {opacity:0,transform:'scale(.91)',color:'#80ffaf'}
+ ],{duration:420});
+ bulbAnimation=drone.querySelector('.bulb').animate([{opacity:0},{opacity:.94,offset:.16},{opacity:0}],{duration:245,delay:390});
+ flip?.cancel();react('shutter','✦');resetIdle();
+ printAnimation?.cancel();
+ const options=captions.filter(line=>line!==caption.textContent);
+ caption.textContent=options[Math.floor(Math.random()*options.length)];
+ photo.hidden=false;
+ const left=e.clientX+230<innerWidth?e.clientX+45:e.clientX-229;
+ photo.style.left=Math.max(12,Math.min(innerWidth-196,left))+'px';
+ photo.style.top=Math.max(16,Math.min(innerHeight-photo.offsetHeight-16,e.clientY-92))+'px';
+ printAnimation=photo.animate([
+  {opacity:0,transform:'translateY(-25px) scale(.25) rotate(8deg)',filter:'brightness(3)'},
+  {opacity:1,transform:'translateY(4px) scale(1.04) rotate(-7deg)',filter:'brightness(1.6)',offset:.09},
+  {opacity:1,transform:'rotate(-5deg)',filter:'brightness(1)',offset:.18},
+  {opacity:1,transform:'rotate(-5deg)',offset:.82},
+  {opacity:0,transform:'translateY(26px) rotate(-10deg)'}
+ ],{duration:3400,delay:465,fill:'backwards',easing:'linear'});
+ printAnimation.onfinish=()=>{photo.hidden=true};
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){focusAnimation?.cancel();bulbAnimation?.cancel();printAnimation?.cancel();photo.hidden=true}});
+document.addEventListener('pointerover',e=>{
+ if(e.pointerType!=='mouse')return;
+ const item=e.target.closest('.tile,summary');
+ if(!item||item.contains(e.relatedTarget))return;
+ if(item.matches('.tile'))react('shutter','✦');
+ else if(item.matches('summary'))react('curious','?');
+
+});
+document.addEventListener('click',e=>{
+ if(checkGold(e))return;
+ if(e.target.closest('summary'))react('nod','✓');
+ else if(!e.target.closest('a,button'))react('nod');
+});
+document.addEventListener('dblclick',e=>{
+ if(!e.target.closest('a,button,summary'))react('wiggle','♪');
+});
+let bottom=false;
+window.addEventListener('scroll',()=>{
+ const end=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+ if(end&&!bottom)react('landing','⚑');
+ bottom=end;
+},{passive:true});
+function stopGesture(){
+ clearTimeout(edgeTimer);
+ gesture?.cancel();
+ gesture=null;
+}
+function lookAround(){
+ if(!edge||document.hidden||!desktop.matches)return;
+ const dir=edge==='right'?-1:1;
+ const pose=(offset,dx,dy,turn,tilt,scale=1)=>({
+  offset, transform:'perspective(280px) translate('+dx*dir+'px,'+dy+'px) rotateY('+turn*dir+'deg) rotateZ('+tilt*dir+'deg) scaleY('+scale+')',
+  easing:'ease-in-out'
+ });
+ gesture=drone.querySelector('svg').animate([
+  pose(0,0,0,0,0),
+  pose(.16,8,-3,35,6),
+  pose(.24,8,-3,35,6),
+  pose(.41,-3,-1,-30,-5),
+  pose(.49,-3,-1,-30,-5),
+  pose(.6,0,0,0,0),
+  pose(.7,1,-6,0,0,1.06),
+  pose(.84,2,edge==='bottom'?7:14,0,8,.89),
+  pose(.89,2,edge==='bottom'?7:14,0,8,.89),
+  pose(1,2,edge==='bottom'?7:14,0,10,.88)
+ ],{duration:3900,fill:'forwards'});
+}
+function resetIdle(){
+ clearTimeout(idleTimer);
+ idleTimer=setTimeout(()=>{
+  if(edge||!desktop.matches||!drone.classList.contains('active'))return;
+  resetIdle();
+  if(document.hidden)return;
+  reaction?.cancel();flash?.cancel();
+  const lift=y<85?52:-52;
+  flip=drone.querySelector('svg').animate([
+   {transform:'translateY(0) rotate(0deg)'},
+   {transform:'translateY('+(-lift*.12)+'px) rotate(-12deg)',offset:.16},
+   {transform:'translateY('+lift+'px) rotate(170deg)',offset:.53},
+   {transform:'translateY(0) rotate(369deg)',offset:.88},
+   {transform:'translateY(0) rotate(360deg)'}
+  ],{duration:1050,easing:'ease-in-out'});
+ },10000);
+}
+function park(){
+ clearShake();
+ intro=null;
+ stopGesture();
+ clearTimeout(returnTimer);clearTimeout(idleTimer);flip?.cancel();edge='';
+ cancelAnimationFrame(raf);raf=0;vx=vy=rebound=drift=0;
+ drone.classList.remove('active');
+}
+function dock(){
+ if(!edge)return;
+ if(edge==='left')tx=51;
+ if(edge==='right')tx=innerWidth-51;
+ if(edge==='top')ty=32;
+ if(edge==='bottom')ty=innerHeight-32;
+ tx=Math.max(51,Math.min(innerWidth-51,tx));
+ ty=Math.max(32,Math.min(innerHeight-32,ty));
+ wake();
+}
+function leave(event){
+ if(edge||!desktop.matches||!drone.classList.contains('active'))return;
+ clearShake();
+ // Browser chrome can report (0,0) on exit. Use the last known pointer in that case.
+ if(event.clientX||event.clientY){tx=event.clientX;ty=event.clientY}
+ const distances=[tx,innerWidth-tx,ty,innerHeight-ty];
+ edge=['left','right','top','bottom'][distances.indexOf(Math.min(...distances))];
+ drift=rebound=0;flip?.cancel();
+ if(edge==='left')tx=-68;
+ if(edge==='right')tx=innerWidth+68;
+ if(edge==='top')ty=-46;
+ if(edge==='bottom')ty=innerHeight+46;
+ wake();clearTimeout(idleTimer);intro=null;reaction?.cancel();flash?.cancel();
+ edgeTimer=setTimeout(lookAround,10000);
+ returnTimer=setTimeout(dock,390);
+}
+function follow(event){
+ if(!desktop.matches||event.pointerType!=='mouse')return park();
+ const showHeart=!!edge&&!!gesture;
+ const returning=!!edge;
+ if(returning)stopGesture();
+ clearTimeout(returnTimer);edge='';resetIdle();
+ tx=event.clientX;ty=event.clientY;
+ if(!drone.classList.contains('active')){
+  if(!greeted){
+   greeted=true;
+   intro={start:performance.now()+400,side:tx<innerWidth/2?1:-1};
+  }
+  x=tx;y=ty;renderDrone();drone.classList.add('active');
+ }
+ if(!returning)detectShake(event);
+ if(showHeart)react('reunion','♥');
+ wake();
+}
+window.addEventListener('pointermove',follow);
+document.documentElement.addEventListener('pointerenter',follow);
+document.documentElement.addEventListener('pointerleave',leave);
+window.addEventListener('blur',leave);
+window.addEventListener('resize',()=>{if(edge){clearTimeout(returnTimer);dock()}});
+desktop.addEventListener('change',park);
+
+const frame=document.querySelector('#player'), button=document.querySelector('#toggle');
+let video,playing=false;
+function fit(){
+ const w=Math.max(frame.clientWidth,frame.clientHeight*16/9)*1.12;
+ video.getIframe().style.cssText='width:'+w+'px;height:'+w*9/16+'px';
+}
+function onYouTubeIframeAPIReady(){
+ const target=document.createElement('div');
+ frame.append(target);
+ video=new YT.Player(target,{videoId:'zH39I0GT5Ns',playerVars:{controls:0,playsinline:1,loop:1,playlist:'zH39I0GT5Ns',disablekb:1},events:{
+ onReady(){fit();addEventListener('resize',fit);video.getIframe().tabIndex=-1;video.mute();button.hidden=false;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.playVideo()},
+ onStateChange(e){
+ if(e.data===1||e.data===2||e.data===0){
+ playing=e.data===1;
+ if(playing)frame.style.opacity=1;
+ button.textContent=playing?'Ⅱ':'▶';
+ button.setAttribute('aria-label',(playing?'Pause':'Play')+' background video');
+ }},
+ onError(){frame.style.opacity=0;button.hidden=true}
+ }});
+}
+button.onclick=()=>playing?video.pauseVideo():video.playVideo();
+</script>
+<script async src="https://www.youtube.com/iframe_api"></script>
 </body></html>
