@@ -21,7 +21,7 @@ header{height:max(700px,100svh);display:flex;flex-direction:column;justify-conte
 #player{width:100%;height:100%;overflow:hidden;opacity:0;transition:opacity .8s;z-index:-1}
 #player iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0}
 .shade{z-index:0;background:linear-gradient(90deg,#060a0e94,transparent 92%),linear-gradient(0deg,#070b0fbb,transparent 65%,#070b0f44)}
-header>*:not(.back,.shade,#player){position:relative}
+header>*:not(.back,.shade,#player,.sunlight){position:relative}
 nav{border:1px solid #ffffff30;background:#181b1e55;backdrop-filter:blur(22px);border-radius:50px;padding:10px 12px 10px 24px;font-size:15px}
 .brand{gap:10px;font-size:21px;font-weight:650;letter-spacing:-1px}
 .brand svg{width:39px;fill:var(--gold)}
@@ -85,6 +85,16 @@ h1{font-size:11.4vw}
 .intro p{max-width:53ch;font-size:clamp(16px,1.3vw,22px)}
 .intro p a{text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
 .end{background-color:#27343c}
+.sunlight{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.sunlight::before,.sunlight::after{content:"";position:absolute;inset:-30%;transform-origin:69% 17%;animation:sunSweep 23s ease-in-out infinite}
+.sunlight::before{background:radial-gradient(ellipse 34% 46% at 69% 17%,#fff4caec,#ffbc6459 40%,transparent 90%);animation-duration:46s}
+.sunlight::after{background:conic-gradient(from 0deg at 69% 17%,transparent 140deg,#ffedb42b 160deg,transparent 169deg,#ffdc9055 179deg,transparent 185deg,#ffefd160 193deg,transparent 197deg,#ffd79224 200deg,transparent 204deg,#ffdc9166 215deg,transparent 224deg,#ffe4b535 230deg,transparent 247deg);mask-image:radial-gradient(ellipse 50% 69% at 69% 17%,black 6%,transparent 98%)}
+@keyframes sunSweep{
+ 0%,100%{transform:translate(0,0) rotate(-12deg);opacity:.68}
+ 34%{transform:translate(-6%,4%) rotate(9deg);opacity:.95}
+ 69%{transform:translate(4%,2%) rotate(21deg);opacity:.54}
+}
+@media(prefers-reduced-motion:reduce){.sunlight::before,.sunlight::after{animation:none;opacity:.55}}
 </style>
 </head>
 <body>
@@ -107,14 +117,14 @@ h1{font-size:11.4vw}
 <use href="#pair" transform="translate(400) scale(-1 1)"/>
 <rect x="125" y="41" width="150" height="94" rx="44" fill="url(#pearl)" stroke="#1a2531" stroke-width="7"/>
 <rect x="139" y="59" width="122" height="54" rx="27" fill="#162639"/>
-<g fill="#96edff"><rect x="162" y="70" width="15" height="30" rx="7"/><rect x="223" y="70" width="15" height="30" rx="7"/></g>
-<path d="M190 89Q200 101 210 89" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<path d="M159 73H230L208 82H152Z" fill="#394e64"/>
+<path d="M220 94H244" stroke="#63788b" stroke-width="4" stroke-linecap="round"/>
 <rect x="166" y="117" width="68" height="58" rx="18" fill="#4e6177" stroke="#182433" stroke-width="7"/>
 <circle cx="200" cy="146" r="22" fill="#112135" stroke="#a2b7c8" stroke-width="4"/>
 <circle cx="200" cy="146" r="12" fill="#315478"/><circle cx="194" cy="139" r="6" fill="#fff"/>
 </svg></div>
 <header>
-<div class="back" aria-hidden="true"></div><div id="player" aria-hidden="true"></div><div class="shade"></div>
+<div class="back" aria-hidden="true"></div><div id="player" aria-hidden="true"></div><div class="sunlight" aria-hidden="true"></div><div class="shade"></div>
 <nav><a class="brand" target="_blank" rel="noopener" href="https://www.mahlanmedia.com"><svg viewBox="0 0 52 30" aria-hidden="true"><path d="M0 28 16 2h7L7 28zm13 0L29 2h7L20 28zm13 0L42 2l10 26h-8l-4-11-7 11z"/></svg>Mahlan Media</a>
 <div class="row"><a href="#services">Services</a><a href="#work">Local work</a><a href="#faq">FAQ</a></div>
 <a class="pill" target="_blank" rel="noopener" href="https://www.mahlanmedia.com/contact">Get a quote ↗</a></nav>
@@ -158,31 +168,40 @@ h1{font-size:11.4vw}
 const drone=document.querySelector('.flight');
 const desktop=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 let x=0,y=0,vx=0,vy=0,tx=0,ty=0,last=0,raf=0;
-let lastScroll=window.scrollY,drift=0;
+let lastScroll=window.scrollY,drift=0,rebound=0;
 window.addEventListener('scroll',()=>{
  const change=window.scrollY-lastScroll;
  lastScroll=window.scrollY;
  if(!desktop.matches||!drone.classList.contains('active'))return;
- drift=Math.max(-78,Math.min(78,drift-change*.66));
+ // Scroll displacement has its own spring, independent of cursor tracking.
+ const limit=Math.min(196,innerHeight*.34);
+ const delta=-change*.88;
+ if(delta*drift<0)rebound*=.55;
+ const room=Math.max(0,limit-Math.sign(delta)*drift);
+ if(room>0)drift+=Math.sign(delta)*room*(-Math.expm1(-Math.abs(delta)/room));
  if(!raf){last=performance.now();raf=requestAnimationFrame(fly)}
 },{passive:true});
 function renderDrone(){
  const bank=18*Math.tanh(vx/700);
- drone.style.transform='translate3d('+x+'px,'+(y+drift*Math.min(1,Math.max(0,(drift<0?y:innerHeight-y)-22)/78))+'px,0) translate(-50%,-50%) rotate('+bank+'deg)';
+ // Ease into the viewport edges without a hard stop.
+ const space=Math.max(0,(drift<0?y:innerHeight-y)-6);
+ const offset=space?space*Math.tanh(drift/space):0;
+ drone.style.transform='translate3d('+x+'px,'+(y+offset)+'px,0) translate(-50%,-50%) rotate('+bank+'deg)';
 }
 function fly(now){
  const dt=Math.min(.032,Math.max(0,(now-last)/1000));
  last=now;
- drift*=Math.exp(-dt*5.5);
+ rebound+=(-108*drift-10*rebound)*dt;
+ drift+=rebound*dt;
  vx+=((tx-x)*115-17*vx)*dt;
  vy+=((ty-y)*94-13*vy)*dt;
  x+=vx*dt; y+=vy*dt;
  renderDrone();
- if(Math.hypot(tx-x,ty-y,vx,vy,drift)>.1)raf=requestAnimationFrame(fly);
- else{x=tx;y=ty;vx=vy=drift=raf=0;renderDrone()}
+ if(Math.hypot(tx-x,ty-y,vx,vy,drift,rebound)>.1)raf=requestAnimationFrame(fly);
+ else{x=tx;y=ty;vx=vy=rebound=drift=raf=0;renderDrone()}
 }
 function park(){
- cancelAnimationFrame(raf);raf=0;vx=vy=drift=0;
+ cancelAnimationFrame(raf);raf=0;vx=vy=rebound=drift=0;
  drone.classList.remove('active');
 }
 window.addEventListener('pointermove',event=>{
