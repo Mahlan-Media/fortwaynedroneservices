@@ -1,351 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Fort Wayne Drone Services | Mahlan Dircksen</title>
-<meta name="description" content="Fort Wayne drone services by Mahlan Dircksen. Aerial video and photography in Fort Wayne, Auburn, Angola, Huntington, Columbia City, and Northeast Indiana." />
-
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fort Wayne Drone Photography & Video | Mahlan Media LLC</title>
+<meta name="description" content="Mahlan Media LLC films construction sites, commercial properties and events in Fort Wayne, Auburn and across Northeast Indiana.">
+<link rel="canonical" href="https://fortwaynedroneservices.com/">
+<meta property="og:image" content="https://i.ytimg.com/vi/zH39I0GT5Ns/hqdefault.jpg">
 <style>
-:root{
-  --bg:#0a0e17;
-  --bg2:#111827;
-  --text:#f8f4ea;
-  --muted:#d8cfb8;
-  --accent:#d4af6a;
-  --accent-soft:rgba(212,175,106,0.14);
-  --border:rgba(255,255,255,0.14);
-  --glass:rgba(255,255,255,0.06);
-  --shadow:0 24px 80px rgba(0,0,0,0.42);
-}
-
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(212,175,106,0.12), transparent 26%),
-    radial-gradient(circle at 85% 18%, rgba(255,255,255,0.07), transparent 24%),
-    linear-gradient(135deg, #0b1020 0%, #111827 42%, #0a0e17 100%);
-  color:var(--text);
-  overflow-x:hidden;
-}
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent 30%, rgba(0,0,0,0.08));
-}
-
-.container{max-width:1180px;margin:auto;padding:0 24px}
-
-a{text-decoration:none;color:inherit}
-
-.nav{
-  position:sticky;top:0;z-index:100;
-  backdrop-filter:blur(18px);
-  background:rgba(7,10,18,.58);
-  border-bottom:1px solid rgba(255,255,255,0.08);
-}
-.nav-inner{
-  display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:18px;
-}
-.brand{
-  font-family:"Avenir Next", "Montserrat", "Helvetica Neue", Arial, sans-serif;
-  font-weight:700;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  font-size:.94rem;
-  color:#fff5df;
-}
-.brand-sub{
-  font-size:.74rem;
-  color:var(--accent);
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  margin-top:4px;
-}
-.nav-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.nav-links a{color:var(--muted);font-size:.94rem;transition:.25s ease}
-.nav-links a:hover{color:#fff7e8}
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:13px 20px;
-  border-radius:999px;
-  border:1px solid rgba(212,175,106,0.28);
-  background:linear-gradient(180deg, rgba(212,175,106,0.26), rgba(212,175,106,0.14));
-  color:#fff6e6;
-  font-weight:700;
-  box-shadow:0 14px 40px rgba(212,175,106,0.1);
-  transition:.28s ease;
-}
-.btn:hover{transform:translateY(-2px);box-shadow:0 18px 46px rgba(212,175,106,0.16)}
-
-.hero{
-  padding:88px 0 56px;
-  display:grid;
-  grid-template-columns:1.02fr .98fr;
-  gap:34px;
-  align-items:center;
-}
-.hero-copy{animation:fadeUp .9s ease both}
-.eyebrow{
-  display:inline-block;
-  margin-bottom:16px;
-  padding:8px 14px;
-  border-radius:999px;
-  background:var(--accent-soft);
-  border:1px solid rgba(212,175,106,0.18);
-  color:var(--accent);
-  font-size:.78rem;
-  font-weight:700;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-}
-
-h1{
-  font-family:"Avenir Next", "Montserrat", "Helvetica Neue", Arial, sans-serif;
-  font-size:clamp(3rem, 8vw, 6rem);
-  line-height:1.02;
-  letter-spacing:-0.045em;
-  margin:0;
-  max-width:10.5ch;
-  text-wrap:balance;
-}
-
-.hero p{
-  color:var(--muted);
-  margin-top:18px;
-  max-width:62ch;
-  font-size:1.08rem;
-  line-height:1.75;
-}
-
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn-secondary{
-  background:rgba(255,255,255,0.05);
-  border:1px solid var(--border);
-  box-shadow:none;
-}
-.btn-secondary:hover{box-shadow:0 12px 30px rgba(255,255,255,0.06)}
-
-.meta{
-  display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;color:#e8dcc0;font-size:.95rem
-}
-
-.video-wrap{
-  position:relative;
-  border-radius:28px;
-  overflow:hidden;
-  background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
-  border:1px solid rgba(255,255,255,0.12);
-  backdrop-filter:blur(18px);
-  box-shadow:var(--shadow);
-  animation:floatIn 1.05s ease both .15s;
-}
-.video-wrap::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(135deg, rgba(212,175,106,0.12), transparent 28%, rgba(255,255,255,0.03));
-  z-index:1;
-}
-.video-topbar{
-  position:absolute;
-  top:14px;left:14px;right:14px;
-  z-index:2;
-  display:flex;justify-content:space-between;align-items:center;
-}
-.video-chip{
-  background:rgba(7,10,18,0.62);
-  border:1px solid rgba(255,255,255,0.1);
-  color:#fff4db;
-  backdrop-filter:blur(10px);
-  border-radius:999px;
-  padding:8px 12px;
-  font-size:.78rem;
-}
-iframe{width:100%;aspect-ratio:16/10;border:0;display:block}
-
-.section{padding:34px 0 42px}
-.section h2{
-  font-family:"Avenir Next", "Montserrat", "Helvetica Neue", Arial, sans-serif;
-  font-size:clamp(2rem,4vw,3rem);
-  line-height:1.06;
-  letter-spacing:-0.04em;
-  margin:0 0 12px;
-}
-.section-intro{color:var(--muted);max-width:64ch}
-
-.grid{display:grid;gap:18px}
-.cards-3{grid-template-columns:repeat(3,1fr)}
-.split{grid-template-columns:1.1fr .9fr}
-
-.card{
-  background:var(--glass);
-  border:1px solid var(--border);
-  padding:22px;
-  border-radius:22px;
-  backdrop-filter:blur(16px);
-  box-shadow:var(--shadow);
-  position:relative;
-  overflow:hidden;
-  transition:.28s ease;
-}
-.card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg, rgba(255,255,255,0.04), transparent 35%);
-  pointer-events:none;
-}
-.card:hover{transform:translateY(-4px);border-color:rgba(212,175,106,0.22)}
-.card-label{
-  display:inline-block;
-  margin-bottom:10px;
-  color:var(--accent);
-  text-transform:uppercase;
-  letter-spacing:.1em;
-  font-size:.74rem;
-  font-weight:700;
-}
-.card h3{
-  margin:0 0 10px;
-  font-family:"Avenir Next", "Montserrat", "Helvetica Neue", Arial, sans-serif;
-  font-size:1.22rem;
-  letter-spacing:-0.02em;
-}
-.card p{margin:0;color:var(--muted);line-height:1.72}
-
-.cities{
-  margin:14px 0 0;
-  padding-left:18px;
-  columns:2;
-  gap:22px;
-  color:var(--muted);
-}
-.cities li{margin-bottom:8px}
-
-.cta{
-  margin:22px 0 56px;
-  text-align:center;
-  padding:36px 24px;
-}
-.cta p{max-width:62ch;margin:0 auto 18px;color:var(--muted)}
-
-footer{
-  padding:30px 0 42px;
-  border-top:1px solid rgba(255,255,255,0.08);
-  color:var(--muted);
-}
-.footer-wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes floatIn{
-  from{opacity:0;transform:translateY(26px) scale(.98)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-
-@media(max-width:980px){
-  .hero,.cards-3,.split{grid-template-columns:1fr}
-}
-@media(max-width:720px){
-  .nav-inner{flex-direction:column;align-items:flex-start}
-  .cities{columns:1}
-  .hero{padding-top:56px}
-}
-</style>
-</head>
-
+body{margin:0;background:#101212;color:#faf8f3;font:17px/1.55 Arial,sans-serif;--gold:#ffcf70}
+a{color:inherit;text-decoration:none}
+header,section,footer{padding:6vw}
+header{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:92svh;padding-top:0;background:#192525}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#060909cb,transparent),linear-gradient(#07090999,transparent 35%,#080b0bd9),url(https://i.ytimg.com/vi/zH39I0GT5Ns/hqdefault.jpg) center/cover}
+nav,footer,.actions{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+nav{padding:25px 0;border-bottom:1px solid #ffffff55;font-size:15px}
+.brand{margin-right:auto;font-weight:900;letter-spacing:-1px;font-size:23px}
+b,small,summary:hover,a:hover{color:var(--gold)}
+small{font: bold 12px/1.6 monospace;letter-spacing:2px;text-transform:uppercase}
+main{padding-top:12vh}
+h1,h2,h3{letter-spacing:-.055em;line-height:.98;margin:.25em 0}
+h1{font-size:clamp(48px,8vw,138px)}
+h2{font-size:clamp(40px,5vw,90px)}
+h3{font-size:30px}
+p{max-width:55ch}
+.actions{margin-top:32px;gap:24px}
+.cta{background:var(--gold);padding:14px 23px;border-radius:40px;color:#151515;font-weight:bold}
+.cta:hover{background:white;color:black}
+.light{background:#f5f3ed;color:#191c1b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:48px}
+article,details{border-top:1px solid #8887;padding:24px 0}
+article small{color:#856021}
+article p{color:#4d504d}
+iframe{width:100%;aspect-ratio:16/9;border:0}
+summary{cursor:pointer;font-size:21px;font-weight:bold}
+footer{justify-content:space-between;border-top:1px solid #fff3;font-size:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}nav{gap:14px}nav a:nth-child(2){display:none}section,footer{padding-block:54px}header{padding-bottom:56px}.brand{font-size:20px}.actions{font-size:15px}}
+</style></head>
 <body>
-
-<nav class="nav">
-  <div class="container nav-inner">
-    <div>
-      <div class="brand">Fort Wayne Drone Services</div>
-      <div class="brand-sub">A Mahlan Media Company</div>
-    </div>
-    <div class="nav-links">
-      <a href="#">Portfolio</a>
-      <a href="#">Services</a>
-      <a href="#">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<section class="hero container">
-  <div>
-    <h1>Fort Wayne Drone Services That Actually Stand Out</h1>
-    <p>
-      Mahlan Dircksen provides drone video and photography in Fort Wayne and across Northeast Indiana. From construction to real estate to marketing, this is built for businesses that want to look professional.
-    </p>
-    <a class="btn" href="mailto:Mahlan@mahlanmedia.com">Contact Mahlan Dircksen</a>
-  </div>
-
-  <div class="video">
-    <iframe src="https://www.youtube.com/embed/zH39I0GT5Ns" allowfullscreen></iframe>
-  </div>
-</section>
-
-<section class="section container">
-  <h2>Fort Wayne Drone Services</h2>
-  <p style="color:var(--muted)">
-    Fort Wayne drone services led by Mahlan Dircksen focus on clean, cinematic visuals that help businesses communicate better and sell more.
-  </p>
-
-  <div class="grid" style="margin-top:20px">
-    <div class="card">
-      <h3>Construction</h3>
-      <p>Progress tracking and aerial site visuals in Fort Wayne and surrounding cities.</p>
-    </div>
-    <div class="card">
-      <h3>Real Estate</h3>
-      <p>Listings, land, and property visuals that stand out in Fort Wayne.</p>
-    </div>
-    <div class="card">
-      <h3>Marketing</h3>
-      <p>Drone content for websites, ads, and social media.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section container">
-  <h2>Serving Fort Wayne & Nearby Cities</h2>
-  <ul class="cities">
-    <li>Fort Wayne</li>
-    <li>New Haven</li>
-    <li>Auburn</li>
-    <li>Angola</li>
-    <li>Kendallville</li>
-    <li>Columbia City</li>
-    <li>Huntington</li>
-    <li>Decatur</li>
-    <li>Bluffton</li>
-    <li>Warsaw</li>
-  </ul>
-</section>
-
-<section class="section container">
-  <h2>About Mahlan Dircksen</h2>
-  <p style="color:var(--muted)">
-    Mahlan Dircksen is the founder of Mahlan Media and Fort Wayne Drone Services, providing professional aerial video and photography across Indiana.
-  </p>
-</section>
-
-<footer class="container">
-  <div>© 2026 Fort Wayne Drone Services</div>
-  <div>A Mahlan Media Company</div>
-</footer>
-
-</body>
-</html>
+<header>
+<nav><a class="brand" href="https://www.mahlanmedia.com"><b>◢</b> Mahlan Media</a><a href="#services">Services</a><a href="#work">Films</a><a href="https://www.mahlanmedia.com/contact">Get a quote ↗</a></nav>
+<main><small>FAA Part 107 pilot &nbsp; / &nbsp; Northeast Indiana</small>
+<h1>Fort Wayne<br>drone video<br>& photography<b>.</b></h1>
+<p>Mahlan Media LLC films construction sites, commercial properties and events in Fort Wayne, Auburn and across Northeast Indiana.</p>
+<div class="actions"><a class="cta" href="https://www.mahlanmedia.com">Visit Mahlan Media ↗</a><a href="#work">▶ &nbsp; Watch our work</a></div></main>
+</header>
+<section class="light" id="services"><h2>Around Fort Wayne</h2>
+<div class="grid"><article><small>01 /</small><h3>Construction updates</h3><p>Keep owners up to date from the first excavation to the final walkthrough. Repeat the same camera angles each month so crews can compare progress.</p></article>
+<article><small>02 /</small><h3>Property listings</h3><p>Show how a building sits on its lot, where trucks enter and how the property connects to nearby roads.</p></article>
+<article><small>03 /</small><h3>Local events</h3><p>Open your recap with a wide shot of the venue, then cut to ground footage of the people who brought it to life.</p></article></div>
+<p>Serving Fort Wayne, New Haven, Auburn, Angola, Kendallville, Columbia City, Huntington, Decatur, Bluffton and Warsaw.</p></section>
+<section id="work"><small>Mahlan Media LLC</small><h2>Selected films</h2>
+<div class="grid"><iframe loading="lazy" title="Mahlan Media film 1" src="https://www.youtube-nocookie.com/embed/zH39I0GT5Ns" allowfullscreen></iframe>
+<iframe loading="lazy" title="Mahlan Media film 2" src="https://www.youtube-nocookie.com/embed/d9L_lhgTwI8" allowfullscreen></iframe>
+<iframe loading="lazy" title="Mahlan Media film 3" src="https://www.youtube-nocookie.com/embed/lu--tOHywhc" allowfullscreen></iframe></div>
+<div class="actions"><a href="https://www.mahlanmedia.com/portfolio">Explore the portfolio ↗</a></div></section>
+<section class="light"><h2>Planning a shoot</h2>
+<details><summary>Can you film at my Fort Wayne location?</summary><p>Send the street address and the views you need. Mahlan will check the airspace and site conditions before confirming the flight.</p></details>
+<details><summary>What should I include in a quote request?</summary><p>Share your location, deadline and intended use. Mention whether you need still photos, raw footage or an edited film.</p></details>
+<div class="actions"><a class="cta" href="https://www.mahlanmedia.com/contact">Request a quote ↗</a></div></section>
+<footer><a href="https://www.mahlanmedia.com">© Mahlan Media LLC ↗</a>Fort Wayne, Indiana</footer>
+</body></html>
