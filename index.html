@@ -173,7 +173,7 @@ let lastScroll=window.scrollY,drift=0,rebound=0;
 window.addEventListener('scroll',()=>{
  const change=window.scrollY-lastScroll;
  lastScroll=window.scrollY;
- if(edge||!desktop.matches||!drone.classList.contains('active'))return;
+ if(intro||edge||!desktop.matches||!drone.classList.contains('active'))return;
  // Scroll displacement has its own spring, independent of cursor tracking.
  const limit=Math.min(196,innerHeight*.34);
  const delta=-change*.88;
@@ -183,6 +183,36 @@ window.addEventListener('scroll',()=>{
  if(!raf){last=performance.now();raf=requestAnimationFrame(fly)}
 },{passive:true});
 function renderDrone(){
+ if(intro){
+  const t=Math.min(1,(performance.now()-intro.start)/2050);
+  const side=intro.side,w=innerWidth,h=innerHeight;
+  const radius=Math.min(114,w*.16,h*.16);
+  const cx=w*.5,cy=h*.43;
+  const smooth=u=>u*u*(3-2*u);
+  let px,py,scale,roll;
+  if(t<.36){
+   const u=t/.36,v=1-u;
+   px=cx+side*(v*v*(w*.52+160)+2*v*u*w*.28);
+   py=cy+radius+v*v*(h+100-cy-radius)-Math.sin(Math.PI*u)*radius*.38;
+   scale=1+2.8*v*v;
+   roll=side*26*v;
+  }else if(t<.77){
+   const a=(t-.36)/.41*2*Math.PI;
+   px=cx-side*radius*Math.sin(a);
+   py=cy+radius*Math.cos(a);
+   scale=1-.18*Math.sin(a/2);
+   roll=side*a*180/Math.PI;
+  }else{
+   const u=(t-.77)/.23,k=smooth(u);
+   px=cx+(x-cx)*k-side*radius*.55*Math.sin(Math.PI*u)*(1-u);
+   py=cy+radius+(y-cy-radius)*k-22*Math.sin(Math.PI*u);
+   scale=1+.08*Math.sin(Math.PI*u);
+   roll=side*360+12*Math.sin(Math.PI*u)*Math.sign(x-cx);
+  }
+  drone.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%) rotate('+roll+'deg) scale('+scale+')';
+  if(t<1)return;
+  intro=null;
+ }
  const bank=18*Math.tanh(vx/700);
  // Ease into the viewport edges without a hard stop.
  const space=Math.max(0,(drift<0?y:innerHeight-y)-6);
@@ -198,7 +228,7 @@ function fly(now){
  vy+=((ty-y)*94-13*vy)*dt;
  x+=vx*dt; y+=vy*dt;
  renderDrone();
- if(Math.hypot(tx-x,ty-y,vx,vy,drift,rebound)>.1)raf=requestAnimationFrame(fly);
+ if(intro||Math.hypot(tx-x,ty-y,vx,vy,drift,rebound)>.1)raf=requestAnimationFrame(fly);
  else{x=tx;y=ty;vx=vy=rebound=drift=raf=0;renderDrone()}
 }
 let edge='',returnTimer=0,idleTimer=0,flip=null;
@@ -208,19 +238,17 @@ function wake(){
 let edgeTimer=0,gesture=null;
 const craft=drone.querySelector('svg');
 const signal=drone.querySelector('.signal');
-let reaction,flash,previous=null,lastRush=0,greeted=false;
+let reaction,flash,greeted=false,intro=null;
 const moves={
- hello:[740,'0 0','-10 -16','9 -9','-6 -5','0 0'],
  reunion:[850,'0 0','14 -18','-12 -6','8 -14','0 0'],
  curious:[540,'0 0','-13 -6','-10 -5','0 0'],
  nod:[480,'0 0','0 7','0 -2','0 5','0 0'],
  shutter:[320,'0 0','-3 3','3 -3','0 0'],
- cheer:[680,'0 0','-9 -17','10 -7','-5 -11','0 0'],
- rush:[460,'0 0','0 5','0 -8','0 0'],
  wiggle:[630,'0 0','-17 0','17 0','-13 0','10 0','0 0'],
  landing:[820,'0 0','0 13','0 7','0 10','0 0']
 };
 function react(name,mark=''){
+ if(intro)return;
  if(edge||!desktop.matches||!drone.classList.contains('active')||flip?.playState==='running')return;
  reaction?.cancel();flash?.cancel();
  const [duration,...poses]=moves[name];
@@ -236,11 +264,11 @@ function react(name,mark=''){
 }
 document.addEventListener('pointerover',e=>{
  if(e.pointerType!=='mouse')return;
- const item=e.target.closest('.tile,summary,.pill');
+ const item=e.target.closest('.tile,summary');
  if(!item||item.contains(e.relatedTarget))return;
  if(item.matches('.tile'))react('shutter','✦');
  else if(item.matches('summary'))react('curious','?');
- else react('cheer','★');
+
 });
 document.addEventListener('click',e=>{
  if(e.target.closest('summary'))react('nod','✓');
@@ -298,6 +326,7 @@ function resetIdle(){
  },10000);
 }
 function park(){
+ intro=null;
  stopGesture();
  clearTimeout(returnTimer);clearTimeout(idleTimer);flip?.cancel();edge='';
  cancelAnimationFrame(raf);raf=0;vx=vy=rebound=drift=0;
@@ -324,26 +353,25 @@ function leave(event){
  if(edge==='right')tx=innerWidth+68;
  if(edge==='top')ty=-46;
  if(edge==='bottom')ty=innerHeight+46;
- wake();clearTimeout(idleTimer);previous=null;reaction?.cancel();flash?.cancel();
+ wake();clearTimeout(idleTimer);intro=null;reaction?.cancel();flash?.cancel();
  edgeTimer=setTimeout(lookAround,10000);
  returnTimer=setTimeout(dock,390);
 }
 function follow(event){
  if(!desktop.matches||event.pointerType!=='mouse')return park();
+ const showHeart=!!edge&&!!gesture;
  const returning=!!edge;
  if(returning)stopGesture();
  clearTimeout(returnTimer);edge='';resetIdle();
  tx=event.clientX;ty=event.clientY;
  if(!drone.classList.contains('active')){
+  if(!greeted){
+   greeted=true;
+   intro={start:performance.now(),side:tx<innerWidth/2?1:-1};
+  }
   x=tx;y=ty;renderDrone();drone.classList.add('active');
  }
- if(returning)react('reunion','♥');
- else if(!greeted){greeted=true;react('hello','✦')}
- else if(previous&&event.timeStamp-lastRush>2400&&event.timeStamp-previous.t<80&&
-  Math.hypot(tx-previous.x,ty-previous.y)>Math.max(48,(event.timeStamp-previous.t)*2.3)){
-  lastRush=event.timeStamp;react('rush','!');
- }
- previous={x:tx,y:ty,t:event.timeStamp};
+ if(showHeart)react('reunion','♥');
  wake();
 }
 window.addEventListener('pointermove',follow);
