@@ -96,9 +96,21 @@ h1{font-size:11.4vw}
 }
 @media(prefers-reduced-motion:reduce){.sunlight::before,.sunlight::after{animation:none;opacity:.55}}
 .signal{position:absolute;left:50%;margin-left:-14px;width:28px;text-align:center;font:bold 21px/1 Arial;color:#ffdb84;text-shadow:0 1px 4px #101111;opacity:0}
+.snapshot{position:fixed;z-index:49;pointer-events:none;width:184px;padding:10px 10px 16px;background:#fffaf0;color:#202326;text-align:center;box-shadow:0 12px 32px #0006;border-radius:3px;font:italic bold 17px Georgia,serif;transform:rotate(-5deg)}
+.snapshot svg{display:block;width:100%;margin-bottom:13px;background:linear-gradient(150deg,#172b3d,#496478 65%,#f2bb78)}
+.snapshot small{display:block;font:9px monospace;letter-spacing:1.4px;color:#585346;margin-top:9px}
+.snapshot small:before{display:none}
 </style>
 </head>
 <body>
+<div class="snapshot" hidden role="status">
+<svg viewBox="0 0 164 148" fill="none" stroke="#fff7e4" stroke-linecap="round" aria-hidden="true">
+<path d="M12 29V12H29M135 12H152V29M12 119V136H29M135 136H152V119"/>
+<g stroke-width="3"><circle cx="82" cy="59" r="26"/><path d="M33 130C35 80 129 80 131 130"/></g>
+<path d="M122 26v21m-10-10h20M39 60v12m-6-6h12" stroke="#ffdb88" stroke-width="2"/>
+</svg>
+Look at you glow!
+<small>Mahlan Media · ★</small></div>
 <div class="flight" aria-hidden="true"><span class="signal"></span>
 <svg viewBox="0 0 400 182" aria-hidden="true">
 <defs>
@@ -184,9 +196,11 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 function renderDrone(){
  if(intro){
-  const t=Math.min(1,(performance.now()-intro.start)/2050);
+  const elapsed=performance.now()-intro.start;
+  if(elapsed<0){drone.style.transform='translate3d(-1000px,-1000px,0)';return}
+  const t=Math.min(1,elapsed/3500);
   const side=intro.side,w=innerWidth,h=innerHeight;
-  const radius=Math.min(114,w*.16,h*.16);
+  const radius=Math.min(142,w*.18,h*.19);
   const cx=w*.5,cy=h*.43;
   const smooth=u=>u*u*(3-2*u);
   let px,py,scale,roll;
@@ -194,19 +208,19 @@ function renderDrone(){
    const u=t/.36,v=1-u;
    px=cx+side*(v*v*(w*.52+160)+2*v*u*w*.28);
    py=cy+radius+v*v*(h+100-cy-radius)-Math.sin(Math.PI*u)*radius*.38;
-   scale=1+2.8*v*v;
+   scale=1.9+5.6*v*v;
    roll=side*26*v;
   }else if(t<.77){
    const a=(t-.36)/.41*2*Math.PI;
    px=cx-side*radius*Math.sin(a);
    py=cy+radius*Math.cos(a);
-   scale=1-.18*Math.sin(a/2);
+   scale=1.9-.18*Math.sin(a/2);
    roll=side*a*180/Math.PI;
   }else{
    const u=(t-.77)/.23,k=smooth(u);
    px=cx+(x-cx)*k-side*radius*.55*Math.sin(Math.PI*u)*(1-u);
    py=cy+radius+(y-cy-radius)*k-22*Math.sin(Math.PI*u);
-   scale=1+.08*Math.sin(Math.PI*u);
+   scale=1.9-.9*k+.08*Math.sin(Math.PI*u);
    roll=side*360+12*Math.sin(Math.PI*u)*Math.sign(x-cx);
   }
   drone.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%) rotate('+roll+'deg) scale('+scale+')';
@@ -262,6 +276,30 @@ function react(name,mark=''){
  signal.style.top=side===1?'-26px':'40px';
  flash=signal.animate([{opacity:0,transform:'scale(.45)'},{opacity:1,transform:'scale(1.2)',offset:.32},{opacity:1,offset:.65},{opacity:0,transform:'translateY('+(-12*side)+'px)'}],{duration:duration+180});
 }
+const photo=document.querySelector('.snapshot');
+let printAnimation;
+document.addEventListener('contextmenu',e=>{
+ if(e.button!==2||e.shiftKey||!desktop.matches||e.defaultPrevented||
+    e.target.closest('a,button,summary,input,textarea,select,img,video,[contenteditable]')||
+    window.getSelection()?.toString())return;
+ e.preventDefault();
+ if(intro){intro=null;renderDrone()}
+ flip?.cancel();react('shutter','✦');resetIdle();
+ printAnimation?.cancel();
+ photo.hidden=false;
+ const left=e.clientX+230<innerWidth?e.clientX+45:e.clientX-229;
+ photo.style.left=Math.max(12,Math.min(innerWidth-196,left))+'px';
+ photo.style.top=Math.max(16,Math.min(innerHeight-photo.offsetHeight-16,e.clientY-92))+'px';
+ printAnimation=photo.animate([
+  {opacity:0,transform:'translateY(-25px) scale(.25) rotate(8deg)',filter:'brightness(3)'},
+  {opacity:1,transform:'translateY(4px) scale(1.04) rotate(-7deg)',filter:'brightness(1.6)',offset:.09},
+  {opacity:1,transform:'rotate(-5deg)',filter:'brightness(1)',offset:.18},
+  {opacity:1,transform:'rotate(-5deg)',offset:.82},
+  {opacity:0,transform:'translateY(26px) rotate(-10deg)'}
+ ],{duration:3400,easing:'linear'});
+ printAnimation.onfinish=()=>{photo.hidden=true};
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){printAnimation?.cancel();photo.hidden=true}});
 document.addEventListener('pointerover',e=>{
  if(e.pointerType!=='mouse')return;
  const item=e.target.closest('.tile,summary');
@@ -367,7 +405,7 @@ function follow(event){
  if(!drone.classList.contains('active')){
   if(!greeted){
    greeted=true;
-   intro={start:performance.now(),side:tx<innerWidth/2?1:-1};
+   intro={start:performance.now()+1000,side:tx<innerWidth/2?1:-1};
   }
   x=tx;y=ty;renderDrone();drone.classList.add('active');
  }
