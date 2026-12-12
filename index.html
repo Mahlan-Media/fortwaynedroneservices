@@ -6,7 +6,7 @@
 <title>Fort Wayne Drone Services | Mahlan Media</title>
 <meta name="description" content="Drone photography and video in Fort Wayne, Indiana. Explore Mahlan Media’s construction updates, real estate photography, FPV tours and event films.">
 <link rel="canonical" href="https://fortwaynedroneservices.com/">
-<meta property="og:image" content="https://i.ytimg.com/vi/zH39I0GT5Ns/hqdefault.jpg">
+<meta property="og:image" content="https://static.wixstatic.com/media/87cb3a_ad919d302d8a4c158883630475b63c14f000.jpg">
 <style>
 *{box-sizing:border-box}
 :root{--gold:#f5ce80;--pad:clamp(22px,6vw,120px);color-scheme:dark;scroll-behavior:smooth}
@@ -17,7 +17,7 @@ nav,.row,footer,.controls,.brand,.pill,.bar{display:flex;align-items:center;gap:
 nav,.bar,footer{justify-content:space-between}
 header{height:max(700px,100svh);display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;padding:24px var(--pad) 38px;background:linear-gradient(155deg,#34526a,#be8f67 47%,#303f43 63%,#192022)}
 .back,.shade,#player{position:absolute;inset:0;z-index:-2;pointer-events:none}
-.back{background:url(https://i.ytimg.com/vi/zH39I0GT5Ns/hqdefault.jpg) center/cover}
+.back{background:url(https://static.wixstatic.com/media/87cb3a_ad919d302d8a4c158883630475b63c14f000.jpg) center/cover}
 #player{width:100%;height:100%;overflow:hidden;opacity:0;transition:opacity .8s;z-index:-1}
 #player iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0}
 .shade{z-index:0;background:linear-gradient(90deg,#060a0e94,transparent 92%),linear-gradient(0deg,#070b0fbb,transparent 65%,#070b0f44)}
@@ -46,24 +46,22 @@ h3{font-size:clamp(27px,2.4vw,50px)}
 section{padding:clamp(64px,8vw,155px) var(--pad)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:end;padding:26px;min-height:clamp(330px,30vw,540px);border-radius:16px;background:#263436}
-.tile img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2;transition:transform .7s;transform:scale(1.4)}
+.tile img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2;transition:transform .7s;transform:scale(1)}
 .tile:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#090b0ddd 80%);z-index:-1}
-.tile:hover img,.tile:focus img{transform:scale(1.55)}
+.tile:hover img,.tile:focus img{transform:scale(1.07)}
 .tile span{position:absolute;top:20px;right:20px;border:1px solid #fff8;border-radius:50%;padding:6px 13px;background:#0004}
 .tile p,article p,details p{margin-top:14px;color:#dbdcd9;font-size:16px;max-width:62ch}
 .light{background:#f6f4ef;color:#191a19}
 .light small{color:#79511b}
 article{border-top:1px solid #aaa;padding-top:28px}
 article p{color:#464946}
-.logos{display:flex;justify-content:space-around;gap:30px;flex-wrap:wrap;margin:65px 0 0}
-.logos img{height:72px;width:130px;object-fit:contain;filter:grayscale(1)}
 .light .pill{margin-top:32px;background:#191919;color:white}
 details{border-top:1px solid #fff3;padding:22px 0}
 summary{list-style:none;cursor:pointer;font-size:clamp(18px,2vw,30px);letter-spacing:-.035em}
 summary::-webkit-details-marker{display:none}
 summary:after{content:'+';float:right;color:var(--gold)}
 details[open] summary:after{content:'−'}
-.end{background:linear-gradient(#0b161bb5,#0b1015c9),url(https://i.ytimg.com/vi/lu--tOHywhc/hqdefault.jpg) center/cover;text-align:center}
+.end{background:linear-gradient(#0b161bb5,#0b1015c9),url(https://static.wixstatic.com/media/87cb3a_95c8fb0da6954a298fc8ea3b50c80c16f000.jpg) center/cover;text-align:center}
 footer{padding:32px var(--pad);flex-wrap:wrap;font-size:14px}
 @media(max-width:850px){nav .row{display:none}.grid{grid-template-columns:1fr 1fr}article:last-child{grid-column:1/-1}}
 @media(max-width:600px){
@@ -76,9 +74,18 @@ h1{font-size:11.4vw}
 .grid{grid-template-columns:1fr;gap:22px}
 .bar,small{font-size:10px;letter-spacing:1px}
 .bar>a{font-size:0}.bar>a:after{content:'↓';font-size:22px}
-.logos img{width:86px;height:55px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+.flight{position:absolute;right:0;top:14%;width:26%;pointer-events:none;animation:arrive 2.3s cubic-bezier(.17,.75,.22,1) both}
+.flight svg{width:100%;overflow:visible;filter:drop-shadow(0 12px 15px #0007);animation:hovering 4s ease-in-out infinite}
+.rotor{animation:spin .13s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes arrive{0%{transform:translate(160%,-95%) rotate(-18deg) scale(.35)}67%{transform:translate(-6%,6%) rotate(7deg)}100%{transform:none}}
+@keyframes hovering{50%{transform:translateY(-8px) rotate(-2deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.flight{top:auto;bottom:96%;width:32%}h1{font-size:11vw}}
+@media(prefers-reduced-motion:reduce){.flight,.flight *{animation:none!important}}
+header:has(#toggle:not([hidden])[aria-label^="Play"]) .flight svg,header:has(#toggle:not([hidden])[aria-label^="Play"]) .rotor{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -88,6 +95,30 @@ h1{font-size:11.4vw}
 <div class="row"><a href="#services">Services</a><a href="#work">Local work</a><a href="#faq">FAQ</a></div>
 <a class="pill" href="https://www.mahlanmedia.com/contact">Get a quote ↗</a></nav>
 <div class="intro">
+<div class="flight" aria-hidden="true">
+<svg viewBox="0 0 400 155">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#c2cbd0"/><stop offset="1" stop-color="#49505a"/></linearGradient>
+<radialGradient id="lens"><stop stop-color="#0a1016"/><stop offset=".6" stop-color="#274958"/><stop offset=".8" stop-color="#0b1116"/><stop offset="1" stop-color="#778490"/></radialGradient>
+<g id="motor">
+<rect x="-14" y="0" width="28" height="24" rx="7" fill="url(#metal)"/>
+<ellipse cy="-3" rx="73" ry="7" fill="#ffffff28" stroke="#ffffff77"/>
+<g transform="translate(0 -3) scale(1 .095)"><path class="rotor" fill="#e2e9ee" d="M-73 -4Q-55 -15 0 -5L73 -4V4Q50 15 0 5L-73 4Z"/></g>
+<circle r="5" fill="#363c40"/></g>
+<g id="wing">
+<path d="M193 76L113 35M180 84L75 63" stroke="url(#metal)" stroke-width="17"/>
+<use href="#motor" transform="translate(113 21) scale(.76)"/>
+<path d="M67 68L70 115H80L85 69" fill="url(#metal)"/>
+<use href="#motor" x="75" y="49"/>
+<path stroke="#ffcf6b" stroke-width="4" d="M69 83h12"/>
+</g></defs>
+<use href="#wing"/><use href="#wing" transform="translate(400) scale(-1 1)"/>
+<path fill="url(#metal)" d="M143 65L169 43H231L257 65L243 98L224 108H176L157 98Z"/>
+<path fill="#262c31" d="M154 68L190 76H210L246 68L235 91H165Z"/>
+<circle cx="172" cy="80" r="7" fill="url(#lens)"/><circle cx="228" cy="80" r="7" fill="url(#lens)"/>
+<rect x="172" y="94" width="56" height="44" rx="13" fill="#1e242a" stroke="#8b969d" stroke-width="3"/>
+<circle cx="200" cy="116" r="18" fill="url(#lens)"/><circle cx="194" cy="110" r="3" fill="#fffb"/>
+</svg></div>
 <small>Northeast Indiana</small>
 <h1>Fort Wayne<br>Drone Services</h1>
 <p>Aerial photography and video by Mahlan Media.</p>
@@ -98,12 +129,12 @@ h1{font-size:11.4vw}
 <main>
 <section id="services"><small>Our services</small><h2>What are you filming?</h2>
 <div class="grid">
-<a class="tile" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=construction" aria-label="Construction — view portfolio"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/zH39I0GT5Ns/hqdefault.jpg"><span>↗</span><h3>Construction</h3><p>Compare the same angles month by month, from site prep to the final walkthrough.</p></a>
-<a class="tile" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=real-estate" aria-label="Real estate — view portfolio"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/d9L_lhgTwI8/hqdefault.jpg"><span>↗</span><h3>Real estate</h3><p>Show buyers the approach, the lot and the surrounding neighborhood in one flight.</p></a>
-<a class="tile" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=commercial" aria-label="Commercial — view portfolio"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/lu--tOHywhc/hqdefault.jpg"><span>↗</span><h3>Commercial</h3><p>Introduce your facility, then bring viewers inside to see your team at work.</p></a>
-<a class="tile" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=events" aria-label="Events — request a quote"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/zH39I0GT5Ns/2.jpg"><span>↗</span><h3>Events</h3><p>Open your recap with a wide view of the venue before cutting to the people who filled it.</p></a>
-<a class="tile" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=fpv-tours" aria-label="FPV tours — request a quote"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/d9L_lhgTwI8/2.jpg"><span>↗</span><h3>FPV tours</h3><p>Fly through a showroom or production floor in one continuous shot.</p></a>
-<a class="tile" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=aerial-mapping" aria-label="Aerial mapping — request a quote"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/lu--tOHywhc/2.jpg"><span>↗</span><h3>Aerial mapping</h3><p>See the full site in a stitched overhead image or explore it as a 3D model.</p></a>
+<a class="tile" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=construction" aria-label="Construction — view portfolio"><img loading="lazy" alt="" src="https://static.wixstatic.com/media/87cb3a_5fb7d694a1af44a7b85fd92cca897112~mv2.png/v1/fill/w_840,h_840,al_c,q_85/87cb3a_5fb7d694a1af44a7b85fd92cca897112~mv2.png"><span>↗</span><h3>Construction</h3><p>Compare the same angles month by month, from site prep to the final walkthrough.</p></a>
+<a class="tile" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=real-estate" aria-label="Real estate — view portfolio"><img loading="lazy" alt="" src="https://static.wixstatic.com/media/87cb3a_08a7e764f5d943d28c51b404da7d96ac~mv2.jpeg/v1/fill/w_840,h_840,al_c,q_85/87cb3a_08a7e764f5d943d28c51b404da7d96ac~mv2.jpeg"><span>↗</span><h3>Real estate</h3><p>Show buyers the approach, the lot and the surrounding neighborhood in one flight.</p></a>
+<a class="tile" href="https://www.mahlanmedia.com/portfolio?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=commercial" aria-label="Commercial — view portfolio"><img loading="lazy" alt="" src="https://static.wixstatic.com/media/87cb3a_b1e26fec4fd64e51a9bf8d134a175f9d~mv2.jpeg/v1/fill/w_840,h_840,al_c,q_85/87cb3a_b1e26fec4fd64e51a9bf8d134a175f9d~mv2.jpeg"><span>↗</span><h3>Commercial</h3><p>Introduce your facility, then bring viewers inside to see your team at work.</p></a>
+<a class="tile" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=events" aria-label="Events — request a quote"><img loading="lazy" alt="" src="https://static.wixstatic.com/media/87cb3a_0bca1ac892df40eca20ce68c65049059~mv2.jpg/v1/fill/w_840,h_840,al_c,q_85/87cb3a_0bca1ac892df40eca20ce68c65049059~mv2.jpg"><span>↗</span><h3>Events</h3><p>Open your recap with a wide view of the venue before cutting to the people who filled it.</p></a>
+<a class="tile" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=fpv-tours" aria-label="FPV tours — request a quote"><img loading="lazy" alt="" src="https://static.wixstatic.com/media/87cb3a_d4ebd480e39c4416a9dde57362d50715~mv2.jpg/v1/fill/w_840,h_840,al_c,q_85/87cb3a_d4ebd480e39c4416a9dde57362d50715~mv2.jpg"><span>↗</span><h3>FPV tours</h3><p>Fly through a showroom or production floor in one continuous shot.</p></a>
+<a class="tile" href="https://www.mahlanmedia.com/contact?utm_source=fortwaynedroneservices&amp;utm_medium=referral&amp;utm_content=aerial-mapping" aria-label="Aerial mapping — request a quote"><img loading="lazy" alt="" src="https://static.wixstatic.com/media/87cb3a_d3e9f4b0e26c462e854bfa499c426170~mv2.png/v1/fill/w_840,h_840,al_c,q_85/87cb3a_d3e9f4b0e26c462e854bfa499c426170~mv2.png"><span>↗</span><h3>Aerial mapping</h3><p>See the full site in a stitched overhead image or explore it as a 3D model.</p></a>
 </div></section>
 <section class="light" id="work"><small>Local work</small><h2>Made in Northeast Indiana</h2>
 <div class="grid">
@@ -112,13 +143,12 @@ h1{font-size:11.4vw}
 <article><h3>County Line Church</h3><p>An outdoor baptism film brings the congregation back to the day through wide views of the gathering and close moments at the water.</p></article>
 </div>
 <a class="pill" href="https://www.mahlanmedia.com/portfolio">Full portfolio ↗</a>
-<div class="logos"><img loading="lazy" src="https://static.wixstatic.com/media/87cb3a_49e49b621d244408b781f7821c901033~mv2.png" alt="NATMUS"><img loading="lazy" src="https://static.wixstatic.com/media/87cb3a_c115e6dbd9b449319654049434fb45a9~mv2.webp" alt="Early Ford V-8 Museum"><img loading="lazy" src="https://static.wixstatic.com/media/87cb3a_7b71a80b8cac47a6b03fea09096c5b66~mv2.png" alt="Auburn Cord Duesenberg Automobile Museum"><img loading="lazy" src="https://static.wixstatic.com/media/87cb3a_6e597321e40f430b96403e3a37b3ebab~mv2.webp" alt="County Line Church"><img loading="lazy" src="https://static.wixstatic.com/media/87cb3a_8d1201901629439db6c87835c6b70855~mv2.png" alt="Community Foundation of DeKalb County"></div>
 </section>
 <section id="faq"><small>Mahlan Dircksen · FAA Part 107 pilot</small><h2>Before your flight</h2>
-<details><summary>How much does a drone shoot cost?</summary><p>A single property visit and a monthly construction series need different amounts of flight and editing time. Send the address, date and shot list for a free quote. Mention whether you need photos, raw footage or a finished edit.</p></details>
-<details><summary>Can you fly downtown in Fort Wayne?</summary><p>It depends on the precise location, timing and activity on the ground. Mahlan checks airspace and site conditions before confirming a shoot. Include the nearest intersection if you don’t have a street address.</p></details>
-<details><summary>How far do you travel?</summary><p>Mahlan Media is locally owned and serves Fort Wayne, New Haven, Auburn and the surrounding Northeast Indiana region. For multiple properties, send the addresses together so travel can be planned in one route.</p></details>
-<details><summary>When will I receive my footage?</summary><p>Delivery depends on the edit. If you have a listing date, client meeting or event deadline, include it in your request so Mahlan can confirm a delivery date before booking.</p></details>
+<details><summary>How much does a drone shoot cost?</summary><p>$50 per hour.</p></details>
+<details><summary>Can you fly downtown in Fort Wayne?</summary><p>Yes. Please book in advance so I have time to notify the city and confirm the flight details.</p></details>
+<details><summary>How far do you travel?</summary><p>I can travel anywhere if the project budget covers travel. For trips under 100 miles, I charge $1 per mile. For 100 miles or more, contact me for a travel quote.</p></details>
+<details><summary>When will I receive my footage?</summary><p>Delivery takes 2 days to 2 weeks, depending on when I receive payment.</p></details>
 </section>
 <section class="end"><small>10+ years of flying</small><h2>Let’s plan your shoot.</h2><a class="pill" href="https://www.mahlanmedia.com/contact">Start a project ↗</a></section>
 </main>
